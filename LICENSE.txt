@@ -1,0 +1,61 @@
+MKU-W11 MANAGER — LICENCJA UZYTKOWNIKA KONCOWEGO
+=================================================
+Wersja 1.0 | Data: 2026
+
+Copyright (c) 2026 krzjur-oss
+GitHub: https://github.com/krzjur-oss/MKU-W11
+
+
+1. UDZIELENIE LICENCJI
+----------------------
+Autor niniejszym udziela bezplatnej, niewylazcznej licencji na:
+- Uzywanie programu do uzytku prywatnego i domowego
+- Uzywanie programu w placowkach oswiatowych (szkoly, przedszkola,
+  uczelnie, osrodki szkoleniowe o charakterze non-profit)
+- Kopiowanie i dystrybucje programu w oryginalnej, niezmienionej
+  formie, z zachowaniem niniejszej licencji i informacji o autorze
+- Modyfikowanie kodu na wlasny uzytek (bez prawa do dystrybucji
+  zmodyfikowanej wersji bez zgody autora)
+
+
+2. OGRANICZENIA
+---------------
+Niniejsza licencja NIE zezwala na:
+- Uzywanie programu w celach komercyjnych (odpLatnych uslug IT,
+  firm, korporacji) bez pisemnej zgody autora
+- Sprzedaz programu lub pobieranie oplat za jego udostepnienie
+- Usuwanie lub modyfikowanie informacji o autorze i licencji
+- Dystrybucje zmodyfikowanych wersji bez oznaczenia zmian
+  i wskazania oryginalnego zrodla
+
+
+3. ZASTRZEZENIE ODPOWIEDZIALNOSCI
+----------------------------------
+PROGRAM JEST DOSTARCZANY "W STANIE TAKIM JAKI JEST" (AS IS),
+BEZ JAKICHKOLWIEK GWARANCJI, WYRAZNYCH LUB DOROZUMIANYCH,
+W TYM BEZ GWARANCJI PRZYDATNOSCI DO OKRESLONEGO CELU.
+
+AUTOR NIE PONOSI ODPOWIEDZIALNOSCI ZA:
+- Utrate danych uzytkownika
+- Uszkodzenie lub awarie systemu operacyjnego
+- Nieprawidlowe dzialanie aplikacji lub kont uzytkownikow
+- Jakiekolwiek inne szkody bezposrednie lub posrednie
+  wynikajace z uzycia lub niezdolnosci do uzycia programu
+
+UZYTKOWNIK KORZYSTA Z PROGRAMU NA WLASNA ODPOWIEDZIALNOSC.
+Zaleca sie wykonanie kopii zapasowej systemu przed uzyciem.
+
+
+4. AKCEPTACJA
+-------------
+Uzywajac programu, uzytkownik oswiadcza ze:
+- Zapoznal sie z trescia niniejszej licencji
+- Akceptuje wszystkie warunki licencji
+- Rozumie ze program modyfikuje ustawienia systemowe Windows
+- Bierze pelna odpowiedzialnosc za skutki uzywania programu
+
+
+5. KONTAKT
+----------
+W sprawach licencyjnych i komercyjnych:
+GitHub: https://github.com/krzjur-oss/MKU-W11/issues

@@ -1,0 +1,23 @@
+# Pliki tymczasowe Windows
+*.tmp
+*.temp
+Thumbs.db
+Desktop.ini
+
+# Pliki generowane przez program (nie wrzucac na repo)
+Konta_*.csv
+Konta_*.html
+GPO_*.ps1
+AppRules_*.ps1
+UAC_*.ps1
+WindowsUpdate_*.ps1
+UsunAplikacje_*.ps1
+MKU-W11-Historia_*.txt
+Diagnostyka_*.txt
+
+# Visual Studio Code
+.vscode/
+
+# Notatki lokalne
+notes.txt
+todo.txt
