@@ -519,10 +519,10 @@ if (-not $isAdmin) {
                 <Button x:Name="TabImport"   Content="= Import CSV"     Style="{StaticResource TabBtnStyle}"/>
                 <Button x:Name="TabGPO"      Content="! Zasady GPO"     Style="{StaticResource TabBtnStyle}"/>
                 <Button x:Name="TabDiag"     Content="* Diagnostyka"    Style="{StaticResource TabBtnStyle}"/>
-                <Button x:Name="TabConfig"   Content="@ Konfiguracja"   Style="{StaticResource TabBtnStyle}"/>
-                <Button x:Name="TabSzybkie"  Content=">> Szybkie akcje" Style="{StaticResource TabBtnStyle}"/>
-                <Button x:Name="TabApps"     Content="~ Aplikacje"      Style="{StaticResource TabBtnStyle}"/>
-                <Button x:Name="TabLog"      Content="# Historia"       Style="{StaticResource TabBtnStyle}"/>
+                <Button x:Name="TabConfig"   Content="[C] Konfiguracja"   Style="{StaticResource TabBtnStyle}"/>
+                <Button x:Name="TabSzybkie"  Content="[>>] Szybkie" Style="{StaticResource TabBtnStyle}"/>
+                <Button x:Name="TabApps"     Content="[A] Aplikacje"      Style="{StaticResource TabBtnStyle}"/>
+                <Button x:Name="TabLog"      Content="[H] Historia"       Style="{StaticResource TabBtnStyle}"/>
                 <Button x:Name="TabLista"    Content="= Lista kont"     Style="{StaticResource TabBtnStyle}"/>
             </StackPanel>
         </Border>
@@ -637,7 +637,7 @@ if (-not $isAdmin) {
                                 <CheckBox x:Name="GenPwdUpper"   Style="{StaticResource CheckStyle}" Content="Wielkie litery (A-Z)" IsChecked="True" Margin="0,0,0,4"/>
                                 <CheckBox x:Name="GenPwdLower"   Style="{StaticResource CheckStyle}" Content="Male litery (a-z)"    IsChecked="True" Margin="0,0,0,4"/>
                                 <CheckBox x:Name="GenPwdNumbers" Style="{StaticResource CheckStyle}" Content="Cyfry (0-9)"           IsChecked="True" Margin="0,0,0,4"/>
-                                <CheckBox x:Name="GenPwdSymbols" Style="{StaticResource CheckStyle}" Content="Symbole (!@#...)"       Margin="0,0,0,8"/>
+                                <CheckBox x:Name="GenPwdSymbols" Style="{StaticResource CheckStyle}" Content="Symbole (!#...)"       Margin="0,0,0,8"/>
 
                                 <!-- DLUGOSC -->
                                 <TextBlock Text="Dlugosc hasla" Style="{StaticResource LabelStyle}"/>
@@ -652,7 +652,7 @@ if (-not $isAdmin) {
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <TextBox x:Name="GenSamePassword" Style="{StaticResource InputStyle}"
-                                             IsEnabled="False" PlaceholderText="Wpisz stale haslo..."/>
+                                             IsEnabled="False"/>
                                     <Button x:Name="BtnGenSamePwd" Grid.Column="1" Content="[R]"
                                             Style="{StaticResource BtnSecondary}" Width="30" Height="30"
                                             Margin="4,0,0,0" IsEnabled="False"/>
@@ -832,16 +832,7 @@ if (-not $isAdmin) {
                             <Setter Property="BorderThickness" Value="0,0,0,1"/>
                         </Style>
                     </DataGrid.ColumnHeaderStyle>
-                    <DataGrid.RowStyle>
-                        <Style TargetType="DataGridRow">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding CanDelete}" Value="False">
-                                    <Setter Property="Background" Value="#2E1A1A"/>
-                                    <Setter Property="Foreground" Value="#F87171"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </DataGrid.RowStyle>
+
                     <DataGrid.Columns>
                         <DataGridCheckBoxColumn Header="Zaznacz" Binding="{Binding Selected, UpdateSourceTrigger=PropertyChanged}" Width="60" IsReadOnly="False"/>
                         <DataGridTextColumn Header="Nazwa konta"   Binding="{Binding Username}"    Width="150"/>
@@ -1187,12 +1178,13 @@ if (-not $isAdmin) {
                         <TextBlock Text="Drukarka sieciowa (UNC lub IP)" Style="{StaticResource LabelStyle}"/>
                         <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                            <TextBox x:Name="CfgPrinterPath" Style="{StaticResource InputStyle}" PlaceholderText="np. \\serwer\drukarka lub 192.168.1.10"/>
+                            <TextBox x:Name="CfgPrinterPath" Style="{StaticResource InputStyle}"/>
                             <Button x:Name="BtnAddPrinter" Grid.Column="1" Content="Dodaj" Style="{StaticResource BtnPrimary}" Height="30" Width="60" Margin="6,0,0,0"/>
                         </Grid>
 
                         <TextBlock Text="Ustawienia systemu" Foreground="#9CA3AF" FontSize="11" FontWeight="SemiBold" Margin="0,10,0,8"/>
                         <CheckBox x:Name="CfgDefenderOn"    Style="{StaticResource CheckStyle}" Content="Windows Defender wlaczony"         IsChecked="True" Margin="0,0,0,5"/>
+                        <CheckBox x:Name="CfgAutoUpdate"    Style="{StaticResource CheckStyle}" Content="Automatyczne aktualizacje Windows"  IsChecked="True" Margin="0,0,0,5"/>
                         <CheckBox x:Name="CfgHibernate"     Style="{StaticResource CheckStyle}" Content="Hibernacja wlaczona"               Margin="0,0,0,5"/>
                         <CheckBox x:Name="CfgFastBoot"      Style="{StaticResource CheckStyle}" Content="Szybkie uruchamianie (Fast Boot)"   Margin="0,0,0,14"/>
 
@@ -1292,9 +1284,9 @@ if (-not $isAdmin) {
                                     Tworzy konto, ustawia profil GPO (blokady), krotkie haslo, konto nie moze go zmienic.
                                 </TextBlock>
                                 <TextBlock Text="Nazwa konta (login)" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="Quick1Username" Style="{StaticResource InputStyle}" Margin="0,0,0,6" PlaceholderText="np. uczen01"/>
+                                <TextBox x:Name="Quick1Username" Style="{StaticResource InputStyle}" Margin="0,0,0,6"/>
                                 <TextBlock Text="Haslo (proste)" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="Quick1Password" Style="{StaticResource InputStyle}" Margin="0,0,0,10" PlaceholderText="np. kot123"/>
+                                <TextBox x:Name="Quick1Password" Style="{StaticResource InputStyle}" Margin="0,0,0,10"/>
                                 <Button x:Name="BtnQuick1" Content="WYKONAJ TERAZ" Style="{StaticResource BtnPrimary}" Height="34"/>
                             </StackPanel>
                         </Border>
@@ -1307,9 +1299,9 @@ if (-not $isAdmin) {
                                     Tworzy konto nauczyciela z UAC Sposob B (instalowanie bez hasla), silne haslo.
                                 </TextBlock>
                                 <TextBlock Text="Nazwa konta" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="Quick2Username" Style="{StaticResource InputStyle}" Margin="0,0,0,6" PlaceholderText="np. nauczyciel"/>
+                                <TextBox x:Name="Quick2Username" Style="{StaticResource InputStyle}" Margin="0,0,0,6"/>
                                 <TextBlock Text="Haslo" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="Quick2Password" Style="{StaticResource InputStyle}" Margin="0,0,0,10" PlaceholderText="silne haslo"/>
+                                <TextBox x:Name="Quick2Password" Style="{StaticResource InputStyle}" Margin="0,0,0,10"/>
                                 <Button x:Name="BtnQuick2" Content="WYKONAJ TERAZ" Style="{StaticResource BtnSuccess}" Height="34"/>
                             </StackPanel>
                         </Border>
@@ -1335,7 +1327,7 @@ if (-not $isAdmin) {
                                     Zmienia haslo wszystkim kontom ktore nie sa administratorami.
                                 </TextBlock>
                                 <TextBlock Text="Nowe haslo dla wszystkich" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="QuickNewPwd" Style="{StaticResource InputStyle}" Margin="0,0,0,10" PlaceholderText="nowe haslo"/>
+                                <TextBox x:Name="QuickNewPwd" Style="{StaticResource InputStyle}" Margin="0,0,0,10"/>
                                 <Button x:Name="BtnQuickChangePwd" Content="ZMIEN HASLA" Style="{StaticResource BtnPrimary}" Height="34"/>
                             </StackPanel>
                         </Border>
@@ -1348,7 +1340,7 @@ if (-not $isAdmin) {
                                     Szybka zmiana nazwy komputera. Wymaga restartu.
                                 </TextBlock>
                                 <TextBlock Text="Nowa nazwa (max 15 znakow, tylko litery/cyfry/-)" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="QuickCompName" Style="{StaticResource InputStyle}" Margin="0,0,0,10" PlaceholderText="np. PRACOWNIA-01"/>
+                                <TextBox x:Name="QuickCompName" Style="{StaticResource InputStyle}" Margin="0,0,0,10"/>
                                 <Button x:Name="BtnQuickRename" Content="ZMIEN NAZWE" Style="{StaticResource BtnSecondary}" Height="34"/>
                             </StackPanel>
                         </Border>
@@ -1373,115 +1365,140 @@ if (-not $isAdmin) {
             <Grid x:Name="PanelApps" Visibility="Collapsed">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="260"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
 
-                <!-- Naglowek -->
-                <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
-                    <TextBlock Text="Usuwanie preinstalowanych aplikacji Windows" Foreground="White" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,20,0"/>
-                    <Button x:Name="BtnAppsLoad" Content="[O] Zaladuj liste" Style="{StaticResource BtnSecondary}" Height="30" Padding="12,5" Margin="0,0,8,0"/>
-                    <Button x:Name="BtnAppsRemove" Content="[D] Usun zaznaczone" Style="{StaticResource BtnDanger}" Height="30" Padding="12,5" Margin="0,0,8,0"/>
-                    <Button x:Name="BtnAppsSaveScript" Content="[S] Zapisz skrypt" Style="{StaticResource BtnSecondary}" Height="30" Padding="12,5"/>
+                <!-- Wewnetrzne zakladki: AppX / Win32 -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                    <Button x:Name="AppTabAppX" Content="[A] Aplikacje Store (AppX)" Style="{StaticResource BtnPrimary}" Height="28" Padding="12,5" Margin="0,0,6,0"/>
+                    <Button x:Name="AppTabWin32" Content="[W] Programy Win32 (.exe)" Style="{StaticResource BtnSecondary}" Height="28" Padding="12,5"/>
+                    <TextBlock x:Name="AppTabInfo" Text="" Foreground="#6B7280" FontSize="10" VerticalAlignment="Center" Margin="12,0,0,0"/>
                 </StackPanel>
 
-                <!-- Lewa: opcje zakresu + gotowe zestawy -->
-                <Border Grid.Row="1" Grid.RowSpan="3" Grid.Column="0" Background="#12121F" CornerRadius="8" Padding="14" Margin="0,0,10,0">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <StackPanel>
-                            <!-- Zakres usuniecia -->
-                            <TextBlock Text="Zakres usuniecia" Foreground="#9CA3AF" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                            <RadioButton x:Name="AppsScope1" GroupName="AppsScope" Content="Tylko biezace konto" IsChecked="True"
-                                         Foreground="#C0C0D8" FontSize="11" Margin="0,0,0,4" VerticalContentAlignment="Center"/>
-                            <RadioButton x:Name="AppsScope2" GroupName="AppsScope" Content="Wszystkie istniejace konta"
-                                         Foreground="#C0C0D8" FontSize="11" Margin="0,0,0,4" VerticalContentAlignment="Center"/>
-                            <RadioButton x:Name="AppsScope3" GroupName="AppsScope" Content="Wszystkie + zablokuj dla nowych kont"
-                                         Foreground="#C0C0D8" FontSize="11" Margin="0,0,0,14" VerticalContentAlignment="Center"/>
+                <!-- Panel AppX -->
+                <Grid x:Name="PanelAppX" Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                            <!-- Gotowe zestawy -->
-                            <TextBlock Text="Gotowe zestawy" Foreground="#9CA3AF" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <!-- Naglowek AppX -->
+                    <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button x:Name="BtnAppsLoad" Content="[O] Zaladuj liste AppX" Style="{StaticResource BtnSecondary}" Height="28" Padding="12,5" Margin="0,0,6,0"/>
+                        <Button x:Name="BtnAppsRemove" Content="[D] Usun zaznaczone" Style="{StaticResource BtnDanger}" Height="28" Padding="12,5" Margin="0,0,6,0"/>
+                        <Button x:Name="BtnAppsSaveScript" Content="[S] Zapisz skrypt" Style="{StaticResource BtnSecondary}" Height="28" Padding="12,5"/>
+                    </StackPanel>
 
-                            <Button x:Name="BtnPresetSchool" Content="[S] Zestaw Szkolny" Style="{StaticResource BtnPrimary}" Height="30" Margin="0,0,0,5" ToolTip="Usuwa gry, rozrywke, social media, reklamy"/>
-                            <TextBlock Text="Usuwa: Xbox, Spotify, TikTok, News, Solitaire, MixedReality, Tips, GetHelp, FeedbackHub, BingWeather, BingNews" 
-                                       Foreground="#4B5563" FontSize="9" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <!-- Lewa: opcje + zestawy AppX -->
+                    <Border Grid.Row="1" Grid.RowSpan="3" Grid.Column="0" Background="#12121F" CornerRadius="8" Padding="14" Margin="0,0,10,0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Zakres usuniecia" Foreground="#9CA3AF" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <RadioButton x:Name="AppsScope1" GroupName="AppsScope" Content="Tylko biezace konto" IsChecked="True" Foreground="#C0C0D8" FontSize="11" Margin="0,0,0,4" VerticalContentAlignment="Center"/>
+                                <RadioButton x:Name="AppsScope2" GroupName="AppsScope" Content="Wszystkie istniejace konta" Foreground="#C0C0D8" FontSize="11" Margin="0,0,0,4" VerticalContentAlignment="Center"/>
+                                <RadioButton x:Name="AppsScope3" GroupName="AppsScope" Content="Wszystkie + zablokuj dla nowych" Foreground="#C0C0D8" FontSize="11" Margin="0,0,0,14" VerticalContentAlignment="Center"/>
 
-                            <Button x:Name="BtnPresetMinimal" Content="[M] Zestaw Minimalny" Style="{StaticResource BtnSecondary}" Height="30" Margin="0,0,0,5" ToolTip="Usuwa tylko bloatware, zostawia uzyteczne aplikacje"/>
-                            <TextBlock Text="Usuwa: Reklamy, Candy Crush, Mahjong, Dell/HP/Lenovo bloatware, Xbox, GetHelp"
-                                       Foreground="#4B5563" FontSize="9" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                <TextBlock Text="Gotowe zestawy" Foreground="#9CA3AF" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <Button x:Name="BtnPresetSchool"  Content="[S] Zestaw Szkolny"        Style="{StaticResource BtnPrimary}"   Height="28" Margin="0,0,0,4"/>
+                                <Button x:Name="BtnPresetMinimal" Content="[M] Zestaw Minimalny"      Style="{StaticResource BtnSecondary}" Height="28" Margin="0,0,0,4"/>
+                                <Button x:Name="BtnPresetGames"   Content="[G] Tylko gry"             Style="{StaticResource BtnSecondary}" Height="28" Margin="0,0,0,4"/>
+                                <Button x:Name="BtnPresetSocial"  Content="[~] Social media"          Style="{StaticResource BtnSecondary}" Height="28" Margin="0,0,0,4"/>
+                                <Button x:Name="BtnPresetClear"   Content="[X] Odznacz wszystko"      Style="{StaticResource BtnSecondary}" Height="28" Margin="0,8,0,0"/>
+                                <TextBlock x:Name="AppsStatusLabel" Text="Kliknij [Zaladuj liste AppX]." Foreground="#6B7280" FontSize="10" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
 
-                            <Button x:Name="BtnPresetGames" Content="[G] Tylko gry i rozrywka" Style="{StaticResource BtnSecondary}" Height="30" Margin="0,0,0,5"/>
-                            <TextBlock Text="Usuwa: Xbox, Solitaire, Mahjong, Candy Crush i podobne"
-                                       Foreground="#4B5563" FontSize="9" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <!-- Prawa: lista AppX -->
+                    <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Background="#12121F" CornerRadius="8" Padding="8">
+                        <DataGrid x:Name="AppsGrid"
+                                  AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                                  Background="#12121F" Foreground="#E0E0F0" RowBackground="#1A1A2E"
+                                  AlternatingRowBackground="#1E1E36" BorderThickness="0"
+                                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#2D2D44"
+                                  HeadersVisibility="Column" FontSize="11" SelectionMode="Extended">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#0D0D1A"/>
+                                    <Setter Property="Foreground" Value="#9CA3AF"/>
+                                    <Setter Property="FontSize" Value="11"/>
+                                    <Setter Property="Padding" Value="6,5"/>
+                                    <Setter Property="BorderBrush" Value="#2D2D44"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridCheckBoxColumn Header="Usun" Binding="{Binding Selected, UpdateSourceTrigger=PropertyChanged}" Width="50"/>
+                                <DataGridTextColumn Header="Nazwa"       Binding="{Binding DisplayName}" Width="200"/>
+                                <DataGridTextColumn Header="Kategoria"   Binding="{Binding Category}"    Width="90"/>
+                                <DataGridTextColumn Header="Pakiet"      Binding="{Binding PackageName}" Width="*"/>
+                                <DataGridTextColumn Header="Zakres"      Binding="{Binding Scope}"       Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
 
-                            <Button x:Name="BtnPresetSocial" Content="[~] Social media i reklamy" Style="{StaticResource BtnSecondary}" Height="30" Margin="0,0,0,5"/>
-                            <TextBlock Text="Usuwa: TikTok, Instagram, Facebook, Twitter, reklamy w menu Start"
-                                       Foreground="#4B5563" FontSize="9" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <!-- Dolny pasek AppX -->
+                    <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock x:Name="AppsCountLabel" Text="" Foreground="#6B7280" FontSize="11" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
 
-                            <Button x:Name="BtnPresetClear" Content="[X] Odznacz wszystko" Style="{StaticResource BtnSecondary}" Height="28" Margin="0,4,0,0"/>
+                <!-- Panel Win32 -->
+                <Grid x:Name="PanelWin32" Grid.Row="1" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                            <!-- Status -->
-                            <TextBlock x:Name="AppsStatusLabel" Text="Kliknij [Zaladuj liste] aby pobrac zainstalowane aplikacje."
-                                       Foreground="#6B7280" FontSize="10" Margin="0,12,0,0" TextWrapping="Wrap"/>
-                        </StackPanel>
-                    </ScrollViewer>
-                </Border>
+                    <!-- Naglowek Win32 -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button x:Name="BtnWin32Load"   Content="[O] Zaladuj programy Win32"  Style="{StaticResource BtnSecondary}" Height="28" Padding="12,5" Margin="0,0,6,0"/>
+                        <Button x:Name="BtnWin32Remove" Content="[D] Odinstaluj zaznaczone"   Style="{StaticResource BtnDanger}"    Height="28" Padding="12,5" Margin="0,0,6,0"/>
+                        <Button x:Name="BtnWin32Script" Content="[S] Zapisz skrypt"           Style="{StaticResource BtnSecondary}" Height="28" Padding="12,5"/>
+                    </StackPanel>
 
-                <!-- Prawa: lista aplikacji -->
-                <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Background="#12121F" CornerRadius="8" Padding="8">
-                    <DataGrid x:Name="AppsGrid"
-                              AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
-                              Background="#12121F" Foreground="#E0E0F0"
-                              RowBackground="#1A1A2E" AlternatingRowBackground="#1E1E36"
-                              BorderThickness="0" GridLinesVisibility="Horizontal"
-                              HorizontalGridLinesBrush="#2D2D44" HeadersVisibility="Column"
-                              FontSize="11" SelectionMode="Extended">
-                        <DataGrid.ColumnHeaderStyle>
-                            <Style TargetType="DataGridColumnHeader">
-                                <Setter Property="Background" Value="#0D0D1A"/>
-                                <Setter Property="Foreground" Value="#9CA3AF"/>
-                                <Setter Property="FontSize" Value="11"/>
-                                <Setter Property="Padding" Value="6,5"/>
-                                <Setter Property="BorderBrush" Value="#2D2D44"/>
-                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
-                            </Style>
-                        </DataGrid.ColumnHeaderStyle>
-                        <DataGrid.RowStyle>
-                            <Style TargetType="DataGridRow">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsSystem}" Value="True">
-                                        <Setter Property="Foreground" Value="#6B7280"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding IsBloat}" Value="True">
-                                        <Setter Property="Foreground" Value="#FCA5A5"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </DataGrid.RowStyle>
-                        <DataGrid.Columns>
-                            <DataGridCheckBoxColumn Header="Usun" Binding="{Binding Selected, UpdateSourceTrigger=PropertyChanged}" Width="50"/>
-                            <DataGridTextColumn Header="Nazwa aplikacji"    Binding="{Binding DisplayName}"  Width="220"/>
-                            <DataGridTextColumn Header="Kategoria"          Binding="{Binding Category}"     Width="100"/>
-                            <DataGridTextColumn Header="Pakiet (AppX)"      Binding="{Binding PackageName}"  Width="*"/>
-                            <DataGridTextColumn Header="Zakres"             Binding="{Binding Scope}"        Width="90"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </Border>
+                    <!-- Lista Win32 -->
+                    <Border Grid.Row="1" Background="#12121F" CornerRadius="8" Padding="8">
+                        <DataGrid x:Name="Win32Grid"
+                                  AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                                  Background="#12121F" Foreground="#E0E0F0" RowBackground="#1A1A2E"
+                                  AlternatingRowBackground="#1E1E36" BorderThickness="0"
+                                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#2D2D44"
+                                  HeadersVisibility="Column" FontSize="11" SelectionMode="Extended">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#0D0D1A"/>
+                                    <Setter Property="Foreground" Value="#9CA3AF"/>
+                                    <Setter Property="FontSize" Value="11"/>
+                                    <Setter Property="Padding" Value="6,5"/>
+                                    <Setter Property="BorderBrush" Value="#2D2D44"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridCheckBoxColumn Header="Usun" Binding="{Binding Selected, UpdateSourceTrigger=PropertyChanged}" Width="50"/>
+                                <DataGridTextColumn Header="Nazwa programu"  Binding="{Binding Name}"        Width="220"/>
+                                <DataGridTextColumn Header="Wydawca"         Binding="{Binding Publisher}"   Width="150"/>
+                                <DataGridTextColumn Header="Wersja"          Binding="{Binding Version}"     Width="90"/>
+                                <DataGridTextColumn Header="Typ usuniecia"   Binding="{Binding UninstType}"  Width="110"/>
+                                <DataGridTextColumn Header="Status"          Binding="{Binding Status}"      Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
 
-                <!-- Dolny pasek -->
-                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,8,0,0">
-                    <TextBlock x:Name="AppsCountLabel" Text="" Foreground="#6B7280" FontSize="11" VerticalAlignment="Center" Margin="0,0,16,0"/>
-                    <TextBlock Foreground="#374151" FontSize="10" VerticalAlignment="Center">
-                        <Run Text="Szary = aplikacja systemowa (ostroznie)  |  "/>
-                        <Run Text="Rozowy = bloatware/reklama" Foreground="#FCA5A5"/>
-                    </TextBlock>
-                </StackPanel>
+                    <!-- Dolny pasek Win32 -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock x:Name="Win32StatusLabel" Text="Kliknij [Zaladuj programy Win32] aby pobrac liste zainstalowanych programow." Foreground="#6B7280" FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
             </Grid>
-
 
             <!-- ========== PANEL: HISTORIA ========== -->
             <Grid x:Name="PanelLog" Visibility="Collapsed">
@@ -1583,246 +1600,431 @@ if (-not $isAdmin) {
 # INICJALIZACJA OKNA
 # ==============================================================================
 
-$reader = [System.Xml.XmlNodeReader]::new($xaml)
-$window = [System.Windows.Markup.XamlReader]::Load($reader)
+try {
+    $reader = [System.Xml.XmlNodeReader]::new($xaml)
+    $window = [System.Windows.Markup.XamlReader]::Load($reader)
+    if (-not $window) { throw "XamlReader zwrocil null - blad XAML" }
+} catch {
+    $errMsg = "BLAD LADOWANIA XAML:`n$_`n`nSkrypt wymaga ponownej instalacji."
+    Write-Host $errMsg -ForegroundColor Red
+    Add-Type -AssemblyName System.Windows.Forms
+    [System.Windows.Forms.MessageBox]::Show($errMsg, "MKU-W11 - Blad krytyczny", "OK", "Error")
+    exit 1
+}
+
+# Wymus realizacje calego drzewa wizualnego (niezbedne dla FindName w Collapsed panelach)
+$window.UpdateLayout()
 
 # Referencje do kontrolek
-$CounterLabel     = $window.FindName("CounterLabel")
-$StatusLabel      = $window.FindName("StatusLabel")
-$AccountGrid      = $window.FindName("AccountGrid")
-$GridCountLabel   = $window.FindName("GridCountLabel")
+$script:CounterLabel = $window.FindName("CounterLabel")
+$script:StatusLabel = $window.FindName("StatusLabel")
+$script:AccountGrid = $window.FindName("AccountGrid")
+$script:GridCountLabel = $window.FindName("GridCountLabel")
 
 # Panele
-$PanelDodaj  = $window.FindName("PanelDodaj")
-$PanelHasla  = $window.FindName("PanelHasla")
-$PanelUsun   = $window.FindName("PanelUsun")
-$PanelImport = $window.FindName("PanelImport")
-$PanelGPO      = $window.FindName("PanelGPO")
-$PanelDiag     = $window.FindName("PanelDiag")
-$PanelConfig   = $window.FindName("PanelConfig")
-$PanelSzybkie  = $window.FindName("PanelSzybkie")
-$PanelLog      = $window.FindName("PanelLog")
-$PanelApps     = $window.FindName("PanelApps")
-$PanelLista    = $window.FindName("PanelLista")
+$script:PanelDodaj = $window.FindName("PanelDodaj")
+$script:PanelHasla = $window.FindName("PanelHasla")
+$script:PanelUsun = $window.FindName("PanelUsun")
+$script:PanelImport = $window.FindName("PanelImport")
+$script:PanelGPO = $window.FindName("PanelGPO")
+$script:PanelDiag = $window.FindName("PanelDiag")
+$script:PanelConfig = $window.FindName("PanelConfig")
+$script:PanelSzybkie = $window.FindName("PanelSzybkie")
+$script:PanelLog = $window.FindName("PanelLog")
+$script:PanelApps = $window.FindName("PanelApps")
+$script:PanelLista = $window.FindName("PanelLista")
 
 # Przyciski tab
-$TabDodaj  = $window.FindName("TabDodaj")
-$TabHasla  = $window.FindName("TabHasla")
-$TabUsun   = $window.FindName("TabUsun")
-$TabImport  = $window.FindName("TabImport")
-$TabGPO     = $window.FindName("TabGPO")
-$TabDiag    = $window.FindName("TabDiag")
-$TabConfig  = $window.FindName("TabConfig")
-$TabSzybkie = $window.FindName("TabSzybkie")
-$TabLog     = $window.FindName("TabLog")
-$TabApps    = $window.FindName("TabApps")
+$script:TabDodaj = $window.FindName("TabDodaj")
+$script:TabHasla = $window.FindName("TabHasla")
+$script:TabUsun = $window.FindName("TabUsun")
+$script:TabImport = $window.FindName("TabImport")
+$script:TabGPO = $window.FindName("TabGPO")
+$script:TabDiag = $window.FindName("TabDiag")
+$script:TabConfig = $window.FindName("TabConfig")
+$script:TabSzybkie = $window.FindName("TabSzybkie")
+$script:TabLog = $window.FindName("TabLog")
+$script:TabApps = $window.FindName("TabApps")
 
-# Apps panel controls
-$BtnAppsLoad       = $window.FindName("BtnAppsLoad")
-$BtnAppsRemove     = $window.FindName("BtnAppsRemove")
-$BtnAppsSaveScript = $window.FindName("BtnAppsSaveScript")
-$AppsGrid          = $window.FindName("AppsGrid")
-$AppsStatusLabel   = $window.FindName("AppsStatusLabel")
-$AppsCountLabel    = $window.FindName("AppsCountLabel")
-$AppsScope1        = $window.FindName("AppsScope1")
-$AppsScope2        = $window.FindName("AppsScope2")
-$AppsScope3        = $window.FindName("AppsScope3")
-$BtnPresetSchool   = $window.FindName("BtnPresetSchool")
-$BtnPresetMinimal  = $window.FindName("BtnPresetMinimal")
-$BtnPresetGames    = $window.FindName("BtnPresetGames")
-$BtnPresetSocial   = $window.FindName("BtnPresetSocial")
-$BtnPresetClear    = $window.FindName("BtnPresetClear")
-$TabLista   = $window.FindName("TabLista")
+# Apps panel controls - lazy init w Loaded event (FindName wymaga widocznego drzewa)
+$script:AppsControlsLoaded  = $false
+$script:Win32ControlsLoaded = $false
+function Init-AppsControls {
+    if ($script:AppsControlsLoaded) { return }
+    $script:BtnAppsLoad       = $script:window.FindName("BtnAppsLoad")
+    $script:BtnAppsRemove     = $script:window.FindName("BtnAppsRemove")
+    $script:BtnAppsSaveScript = $script:window.FindName("BtnAppsSaveScript")
+    $script:AppsGrid          = $script:window.FindName("AppsGrid")
+    $script:AppsStatusLabel   = $script:window.FindName("AppsStatusLabel")
+    $script:AppsCountLabel    = $script:window.FindName("AppsCountLabel")
+    $script:AppsScope1        = $script:window.FindName("AppsScope1")
+    $script:AppsScope2        = $script:window.FindName("AppsScope2")
+    $script:AppsScope3        = $script:window.FindName("AppsScope3")
+    $script:BtnPresetSchool   = $script:window.FindName("BtnPresetSchool")
+    $script:BtnPresetMinimal  = $script:window.FindName("BtnPresetMinimal")
+    $script:BtnPresetGames    = $script:window.FindName("BtnPresetGames")
+    $script:BtnPresetSocial   = $script:window.FindName("BtnPresetSocial")
+    $script:BtnPresetClear    = $script:window.FindName("BtnPresetClear")
+    $script:AppModeBlacklist  = $script:window.FindName("AppModeBlacklist")
+    $script:AppModeWhitelist  = $script:window.FindName("AppModeWhitelist")
+
+    # Przepnij zmienne globalne
+    Set-Variable -Name BtnAppsLoad       -Value $script:BtnAppsLoad       -Scope Script
+    Set-Variable -Name BtnAppsRemove     -Value $script:BtnAppsRemove     -Scope Script
+    Set-Variable -Name BtnAppsSaveScript -Value $script:BtnAppsSaveScript -Scope Script
+    Set-Variable -Name AppsGrid          -Value $script:AppsGrid          -Scope Script
+    Set-Variable -Name AppsStatusLabel   -Value $script:AppsStatusLabel   -Scope Script
+    Set-Variable -Name AppsCountLabel    -Value $script:AppsCountLabel    -Scope Script
+    Set-Variable -Name AppsScope1        -Value $script:AppsScope1        -Scope Script
+    Set-Variable -Name AppsScope2        -Value $script:AppsScope2        -Scope Script
+    Set-Variable -Name AppsScope3        -Value $script:AppsScope3        -Scope Script
+    Set-Variable -Name BtnPresetSchool   -Value $script:BtnPresetSchool   -Scope Script
+    Set-Variable -Name BtnPresetMinimal  -Value $script:BtnPresetMinimal  -Scope Script
+    Set-Variable -Name BtnPresetGames    -Value $script:BtnPresetGames    -Scope Script
+    Set-Variable -Name BtnPresetSocial   -Value $script:BtnPresetSocial   -Scope Script
+    Set-Variable -Name BtnPresetClear    -Value $script:BtnPresetClear    -Scope Script
+    Set-Variable -Name AppModeBlacklist  -Value $script:AppModeBlacklist  -Scope Script
+    Set-Variable -Name AppModeWhitelist  -Value $script:AppModeWhitelist  -Scope Script
+
+    # Rejestruj handlery dopiero gdy kontrolki sa zaladowane
+    $script:BtnAppsLoad.Add_Click({ Load-InstalledApps })
+
+    $script:AppsScope1.Add_Checked({ if ($script:AppsGrid.ItemsSource) { Load-InstalledApps } })
+    $script:AppsScope2.Add_Checked({ if ($script:AppsGrid.ItemsSource) { Load-InstalledApps } })
+    $script:AppsScope3.Add_Checked({ if ($script:AppsGrid.ItemsSource) { Load-InstalledApps } })
+
+    $script:BtnPresetSchool.Add_Click({  Apply-Preset 'School'  })
+    $script:BtnPresetMinimal.Add_Click({ Apply-Preset 'Minimal' })
+    $script:BtnPresetGames.Add_Click({   Apply-Preset 'Games'   })
+    $script:BtnPresetSocial.Add_Click({  Apply-Preset 'Social'  })
+
+    $script:BtnPresetClear.Add_Click({
+        $items = $script:AppsGrid.ItemsSource
+        if (-not $items) { return }
+        foreach ($item in $items) { $item.Selected = $false }
+        $script:AppsGrid.Items.Refresh()
+        Update-AppsCount
+    })
+
+    $script:BtnAppsRemove.Add_Click({
+        $items = $script:AppsGrid.ItemsSource
+        if (-not $items) { $script:AppsStatusLabel.Text = "Najpierw zaladuj liste!"; return }
+        $selected = @($items | Where-Object { $_.Selected })
+        if ($selected.Count -eq 0) { $script:AppsStatusLabel.Text = "Zaznacz aplikacje!"; return }
+        $scope = Get-AppScope
+        $scopeLabel = switch ($scope) {
+            'current'     { 'biezace konto' }
+            'all'         { 'wszystkie konta' }
+            'provisioned' { 'wszystkie + nowe konta (Provisioned)' }
+        }
+        $sysApps = @($selected | Where-Object { $_.IsSystem })
+        $warn = if ($sysApps.Count -gt 0) { "`n`nUWAGA: $($sysApps.Count) to aplikacje systemowe!" } else { '' }
+        $msg = "Usunac $($selected.Count) aplikacji?`nZakres: $scopeLabel$warn`n`nNie mozna cofnac!"
+        if ([System.Windows.MessageBox]::Show($msg,"Potwierdzenie","YesNo","Warning") -ne 'Yes') { return }
+        $scriptContent = New-RemoveAppsScript -Apps $selected -Scope $scope
+        $tmp = [System.IO.Path]::GetTempFileName() -replace '\.tmp$','.ps1'
+        [System.IO.File]::WriteAllText($tmp, $scriptContent, [System.Text.Encoding]::UTF8)
+        try {
+            $proc = Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$tmp`"" -Wait -PassThru
+            $ok = ($proc.ExitCode -eq 0)
+            $script:AppsStatusLabel.Foreground = if ($ok) { "#059669" } else { "#D97706" }
+            $script:AppsStatusLabel.Text = if ($ok) { "Usunieto $($selected.Count) aplikacji." } else { "Blad (kod: $($proc.ExitCode))" }
+            Add-Log "Usunieto $($selected.Count) aplikacji AppX" $(if($ok){"INFO"}else{"WARN"})
+            Load-InstalledApps
+        } catch {
+            $script:AppsStatusLabel.Text = "Blad: $_"
+            $script:AppsStatusLabel.Foreground = "#DC2626"
+        } finally { Remove-Item $tmp -Force -ErrorAction SilentlyContinue }
+    })
+
+    $script:BtnAppsSaveScript.Add_Click({
+        $items = $script:AppsGrid.ItemsSource
+        if (-not $items) { $script:AppsStatusLabel.Text = "Najpierw zaladuj liste!"; return }
+        $selected = @($items | Where-Object { $_.Selected })
+        if ($selected.Count -eq 0) { $script:AppsStatusLabel.Text = "Zaznacz aplikacje!"; return }
+        $scope = Get-AppScope
+        $dlg = [Microsoft.Win32.SaveFileDialog]::new()
+        $dlg.Filter   = "Skrypt PowerShell (*.ps1)|*.ps1"
+        $dlg.FileName = "UsunAplikacje_$(Get-Date -Format 'yyyyMMdd').ps1"
+        if ($dlg.ShowDialog()) {
+            [System.IO.File]::WriteAllText($dlg.FileName, (New-RemoveAppsScript -Apps $selected -Scope $scope), [System.Text.Encoding]::UTF8)
+            $script:AppsStatusLabel.Text = "Zapisano: $($dlg.FileName)"
+            $script:AppsStatusLabel.Foreground = "#059669"
+            Add-Log "Zapisano skrypt usuwania aplikacji: $($dlg.FileName)"
+        }
+    })
+
+    # Win32 kontrolki
+    $script:PanelAppX        = $window.FindName("PanelAppX")
+    $script:PanelWin32       = $window.FindName("PanelWin32")
+    $script:AppTabAppX       = $window.FindName("AppTabAppX")
+    $script:AppTabWin32      = $window.FindName("AppTabWin32")
+    $script:AppTabInfo       = $window.FindName("AppTabInfo")
+    $script:BtnWin32Load     = $window.FindName("BtnWin32Load")
+    $script:BtnWin32Remove   = $window.FindName("BtnWin32Remove")
+    $script:BtnWin32Script   = $window.FindName("BtnWin32Script")
+    $script:Win32Grid        = $window.FindName("Win32Grid")
+    $script:Win32StatusLabel = $window.FindName("Win32StatusLabel")
+
+    # Przelaczanie miedzy AppX i Win32
+    $script:AppTabAppX.Add_Click({
+        $script:PanelAppX.Visibility  = 'Visible'
+        $script:PanelWin32.Visibility = 'Collapsed'
+        $script:AppTabAppX.Style  = $window.FindResource('BtnPrimary')
+        $script:AppTabWin32.Style = $window.FindResource('BtnSecondary')
+    })
+    $script:AppTabWin32.Add_Click({
+        $script:PanelAppX.Visibility  = 'Collapsed'
+        $script:PanelWin32.Visibility = 'Visible'
+        $script:AppTabAppX.Style  = $window.FindResource('BtnSecondary')
+        $script:AppTabWin32.Style = $window.FindResource('BtnPrimary')
+        if (-not $script:Win32ControlsLoaded) { Load-Win32Programs }
+    })
+
+    # Win32 Load
+    $script:BtnWin32Load.Add_Click({ Load-Win32Programs })
+
+    # Win32 Remove
+    $script:BtnWin32Remove.Add_Click({
+        $items = $script:Win32Grid.ItemsSource
+        if (-not $items) { $script:Win32StatusLabel.Text = "Najpierw zaladuj liste!"; return }
+        $selected = @($items | Where-Object { $_.Selected })
+        if ($selected.Count -eq 0) { $script:Win32StatusLabel.Text = "Zaznacz programy!"; return }
+
+        $msg = "Odinstalowac $($selected.Count) programow Win32?`n`n"
+        $msg += ($selected | ForEach-Object { "  - $($_.Name)" }) -join "`n"
+        $msg += "`n`nTej operacji nie mozna cofnac!"
+        if ([System.Windows.MessageBox]::Show($msg,"Potwierdzenie","YesNo","Warning") -ne 'Yes') { return }
+
+        $scriptContent = New-Win32UninstallScript -Programs $selected
+        $tmp = [System.IO.Path]::GetTempFileName() -replace '\.tmp$','.ps1'
+        [System.IO.File]::WriteAllText($tmp, $scriptContent, [System.Text.Encoding]::UTF8)
+        try {
+            $proc = Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$tmp`"" -Wait -PassThru
+            $ok = ($proc.ExitCode -eq 0)
+            $script:Win32StatusLabel.Text = if ($ok) { "Odinstalowano $($selected.Count) programow." } else { "Zakonczone (kod: $($proc.ExitCode))" }
+            Add-Log "Odinstalowano $($selected.Count) programow Win32"
+            Load-Win32Programs
+        } catch {
+            $script:Win32StatusLabel.Text = "Blad: $_"
+        } finally { Remove-Item $tmp -Force -ErrorAction SilentlyContinue }
+    })
+
+    # Win32 Save Script
+    $script:BtnWin32Script.Add_Click({
+        $items = $script:Win32Grid.ItemsSource
+        if (-not $items) { $script:Win32StatusLabel.Text = "Najpierw zaladuj liste!"; return }
+        $selected = @($items | Where-Object { $_.Selected })
+        if ($selected.Count -eq 0) { $script:Win32StatusLabel.Text = "Zaznacz programy!"; return }
+        $dlg = [Microsoft.Win32.SaveFileDialog]::new()
+        $dlg.Filter   = "Skrypt PowerShell (*.ps1)|*.ps1"
+        $dlg.FileName = "OdinstalujWin32_$(Get-Date -Format 'yyyyMMdd').ps1"
+        if ($dlg.ShowDialog()) {
+            [System.IO.File]::WriteAllText($dlg.FileName, (New-Win32UninstallScript -Programs $selected), [System.Text.Encoding]::UTF8)
+            $script:Win32StatusLabel.Text = "Zapisano: $($dlg.FileName)"
+            Add-Log "Zapisano skrypt deinstalacji Win32: $($dlg.FileName)"
+        }
+    })
+
+    $script:AppsControlsLoaded = $true
+}
+# Inicjalizacja nastapi przy pierwszym wejsciu na zakladke Apps
+$BtnAppsLoad = $null; $BtnAppsRemove = $null; $BtnAppsSaveScript = $null
+$AppsGrid = $null; $AppsStatusLabel = $null; $AppsCountLabel = $null
+$AppsScope1 = $null; $AppsScope2 = $null; $AppsScope3 = $null
+$BtnPresetSchool = $null; $BtnPresetMinimal = $null
+$BtnPresetGames = $null; $BtnPresetSocial = $null; $BtnPresetClear = $null
+$script:TabLista = $window.FindName("TabLista")
 
 # Diagnostyka
-$BtnDiagRefresh  = $window.FindName("BtnDiagRefresh")
-$BtnDiagExport   = $window.FindName("BtnDiagExport")
-$DiagInfoText    = $window.FindName("DiagInfoText")
-$DiagUsersGrid   = $window.FindName("DiagUsersGrid")
-$DiagServicesText= $window.FindName("DiagServicesText")
+$script:BtnDiagRefresh = $window.FindName("BtnDiagRefresh")
+$script:BtnDiagExport = $window.FindName("BtnDiagExport")
+$script:DiagInfoText = $window.FindName("DiagInfoText")
+$script:DiagUsersGrid = $window.FindName("DiagUsersGrid")
+$script:DiagServicesText = $window.FindName("DiagServicesText")
 
 # Konfiguracja
-$CfgComputerName  = $window.FindName("CfgComputerName")
-$BtnSetComputerName=$window.FindName("BtnSetComputerName")
-$CfgTimeZone      = $window.FindName("CfgTimeZone")
-$BtnSetTimeZone   = $window.FindName("BtnSetTimeZone")
-$CfgPrinterPath   = $window.FindName("CfgPrinterPath")
-$BtnAddPrinter    = $window.FindName("BtnAddPrinter")
-$CfgDefenderOn    = $window.FindName("CfgDefenderOn")
-$CfgAutoUpdate    = $window.FindName("CfgAutoUpdate")
-$CfgHibernate     = $window.FindName("CfgHibernate")
-$CfgFastBoot      = $window.FindName("CfgFastBoot")
-$BtnApplyConfig   = $window.FindName("BtnApplyConfig")
-$CfgStatusLabel   = $window.FindName("CfgStatusLabel")
+$script:CfgComputerName = $window.FindName("CfgComputerName")
+$script:BtnSetComputerName = $window.FindName("BtnSetComputerName")
+$script:CfgTimeZone = $window.FindName("CfgTimeZone")
+$script:BtnSetTimeZone = $window.FindName("BtnSetTimeZone")
+$script:CfgPrinterPath = $window.FindName("CfgPrinterPath")
+$script:BtnAddPrinter = $window.FindName("BtnAddPrinter")
+$script:CfgDefenderOn = $window.FindName("CfgDefenderOn")
+$script:CfgHibernate = $window.FindName("CfgHibernate")
+$script:CfgFastBoot = $window.FindName("CfgFastBoot")
+$script:BtnApplyConfig = $window.FindName("BtnApplyConfig")
+$script:CfgAutoUpdate = $window.FindName("CfgAutoUpdate")
+$script:CfgStatusLabel = $window.FindName("CfgStatusLabel")
 
 # Windows Update controls
-$WU_ModeAll      = $window.FindName("WU_ModeAll")
-$WU_ModeSecurity = $window.FindName("WU_ModeSecurity")
-$WU_ModeOff      = $window.FindName("WU_ModeOff")
-$WU_NoRestart    = $window.FindName("WU_NoRestart")
-$WU_NoDrivers    = $window.FindName("WU_NoDrivers")
-$WU_NoUpgrade    = $window.FindName("WU_NoUpgrade")
-$WU_DeferQuality = $window.FindName("WU_DeferQuality")
-$WU_DeferFeature = $window.FindName("WU_DeferFeature")
-$BtnApplyWU      = $window.FindName("BtnApplyWU")
-$BtnSaveWUScript = $window.FindName("BtnSaveWUScript")
-$BtnReadWU       = $window.FindName("BtnReadWU")
-$WUStatusLabel   = $window.FindName("WUStatusLabel")
-$ExportSource     = $window.FindName("ExportSource")
-$ExportCSV        = $window.FindName("ExportCSV")
-$ExportHTML       = $window.FindName("ExportHTML")
-$ExportIncludePwd = $window.FindName("ExportIncludePwd")
-$BtnExportAccounts= $window.FindName("BtnExportAccounts")
-$ExportStatusLabel= $window.FindName("ExportStatusLabel")
+$script:WU_ModeAll = $window.FindName("WU_ModeAll")
+$script:WU_ModeSecurity = $window.FindName("WU_ModeSecurity")
+$script:WU_ModeOff = $window.FindName("WU_ModeOff")
+$script:WU_NoRestart = $window.FindName("WU_NoRestart")
+$script:WU_NoDrivers = $window.FindName("WU_NoDrivers")
+$script:WU_NoUpgrade = $window.FindName("WU_NoUpgrade")
+$script:WU_DeferQuality = $window.FindName("WU_DeferQuality")
+$script:WU_DeferFeature = $window.FindName("WU_DeferFeature")
+$script:BtnApplyWU = $window.FindName("BtnApplyWU")
+$script:BtnSaveWUScript = $window.FindName("BtnSaveWUScript")
+$script:BtnReadWU = $window.FindName("BtnReadWU")
+$script:WUStatusLabel = $window.FindName("WUStatusLabel")
+$script:ExportSource = $window.FindName("ExportSource")
+$script:ExportCSV = $window.FindName("ExportCSV")
+$script:ExportHTML = $window.FindName("ExportHTML")
+$script:ExportIncludePwd = $window.FindName("ExportIncludePwd")
+$script:BtnExportAccounts = $window.FindName("BtnExportAccounts")
+$script:ExportStatusLabel = $window.FindName("ExportStatusLabel")
 
 # Szybkie akcje
-$Quick1Username       = $window.FindName("Quick1Username")
-$Quick1Password       = $window.FindName("Quick1Password")
-$BtnQuick1            = $window.FindName("BtnQuick1")
-$Quick2Username       = $window.FindName("Quick2Username")
-$Quick2Password       = $window.FindName("Quick2Password")
-$BtnQuick2            = $window.FindName("BtnQuick2")
-$QuickResetKeepTeacher= $window.FindName("QuickResetKeepTeacher")
-$QuickResetKeepAdmin  = $window.FindName("QuickResetKeepAdmin")
-$BtnQuickReset        = $window.FindName("BtnQuickReset")
-$QuickNewPwd          = $window.FindName("QuickNewPwd")
-$BtnQuickChangePwd    = $window.FindName("BtnQuickChangePwd")
-$QuickCompName        = $window.FindName("QuickCompName")
-$BtnQuickRename       = $window.FindName("BtnQuickRename")
-$QuickLogoutForce     = $window.FindName("QuickLogoutForce")
-$BtnQuickLogout       = $window.FindName("BtnQuickLogout")
-$QuickStatusLabel     = $window.FindName("QuickStatusLabel")
+$script:Quick1Username = $window.FindName("Quick1Username")
+$script:Quick1Password = $window.FindName("Quick1Password")
+$script:BtnQuick1 = $window.FindName("BtnQuick1")
+$script:Quick2Username = $window.FindName("Quick2Username")
+$script:Quick2Password = $window.FindName("Quick2Password")
+$script:BtnQuick2 = $window.FindName("BtnQuick2")
+$script:QuickResetKeepTeacher = $window.FindName("QuickResetKeepTeacher")
+$script:QuickResetKeepAdmin = $window.FindName("QuickResetKeepAdmin")
+$script:BtnQuickReset = $window.FindName("BtnQuickReset")
+$script:QuickNewPwd = $window.FindName("QuickNewPwd")
+$script:BtnQuickChangePwd = $window.FindName("BtnQuickChangePwd")
+$script:QuickCompName = $window.FindName("QuickCompName")
+$script:BtnQuickRename = $window.FindName("BtnQuickRename")
+$script:QuickLogoutForce = $window.FindName("QuickLogoutForce")
+$script:BtnQuickLogout = $window.FindName("BtnQuickLogout")
+$script:QuickStatusLabel = $window.FindName("QuickStatusLabel")
 
 # Historia
-$LogTextBox   = $window.FindName("LogTextBox")
-$LogCountLabel= $window.FindName("LogCountLabel")
-$BtnLogClear  = $window.FindName("BtnLogClear")
-$BtnLogExport = $window.FindName("BtnLogExport")
+$script:LogTextBox = $window.FindName("LogTextBox")
+$script:LogCountLabel = $window.FindName("LogCountLabel")
+$script:BtnLogClear = $window.FindName("BtnLogClear")
+$script:BtnLogExport = $window.FindName("BtnLogExport")
 
 # GPO controls
-$GPOUserList             = $window.FindName("GPOUserList")
-$GPOCurrentUser          = $window.FindName("GPOCurrentUser")
-$GPOStatusLabel          = $window.FindName("GPOStatusLabel")
-$BtnGPORefresh           = $window.FindName("BtnGPORefresh")
-$BtnGPOApply             = $window.FindName("BtnGPOApply")
-$BtnGPOSaveScript        = $window.FindName("BtnGPOSaveScript")
-$GPO_BlockStore          = $window.FindName("GPO_BlockStore")
-$GPO_BlockInstall        = $window.FindName("GPO_BlockInstall")
-$GPO_BlockWinUpdate      = $window.FindName("GPO_BlockWinUpdate")
-$GPO_BlockControlPanel   = $window.FindName("GPO_BlockControlPanel")
-$GPO_BlockTaskManager    = $window.FindName("GPO_BlockTaskManager")
-$GPO_BlockCMD            = $window.FindName("GPO_BlockCMD")
-$GPO_BlockRegedit        = $window.FindName("GPO_BlockRegedit")
-$GPO_EdgeSmartScreen     = $window.FindName("GPO_EdgeSmartScreen")
-$GPO_EdgeLockSearch      = $window.FindName("GPO_EdgeLockSearch")
-$GPO_EdgeNoExtensions    = $window.FindName("GPO_EdgeNoExtensions")
-$GPO_EdgeSafeSearch      = $window.FindName("GPO_EdgeSafeSearch")
-$GPO_BlockUSB            = $window.FindName("GPO_BlockUSB")
-$GPO_HideNetDrives       = $window.FindName("GPO_HideNetDrives")
-$GPO_NoDesktopChange     = $window.FindName("GPO_NoDesktopChange")
-$GPO_NoRightClickDesktop = $window.FindName("GPO_NoRightClickDesktop")
+$script:GPOUserList = $window.FindName("GPOUserList")
+$script:GPOCurrentUser = $window.FindName("GPOCurrentUser")
+$script:GPOStatusLabel = $window.FindName("GPOStatusLabel")
+$script:BtnGPORefresh = $window.FindName("BtnGPORefresh")
+$script:BtnGPOApply = $window.FindName("BtnGPOApply")
+$script:BtnGPOSaveScript = $window.FindName("BtnGPOSaveScript")
+$script:GPO_BlockStore = $window.FindName("GPO_BlockStore")
+$script:GPO_BlockInstall = $window.FindName("GPO_BlockInstall")
+$script:GPO_BlockWinUpdate = $window.FindName("GPO_BlockWinUpdate")
+$script:GPO_BlockControlPanel = $window.FindName("GPO_BlockControlPanel")
+$script:GPO_BlockTaskManager = $window.FindName("GPO_BlockTaskManager")
+$script:GPO_BlockCMD = $window.FindName("GPO_BlockCMD")
+$script:GPO_BlockRegedit = $window.FindName("GPO_BlockRegedit")
+$script:GPO_EdgeSmartScreen = $window.FindName("GPO_EdgeSmartScreen")
+$script:GPO_EdgeLockSearch = $window.FindName("GPO_EdgeLockSearch")
+$script:GPO_EdgeNoExtensions = $window.FindName("GPO_EdgeNoExtensions")
+$script:GPO_EdgeSafeSearch = $window.FindName("GPO_EdgeSafeSearch")
+$script:GPO_BlockUSB = $window.FindName("GPO_BlockUSB")
+$script:GPO_HideNetDrives = $window.FindName("GPO_HideNetDrives")
+$script:GPO_NoDesktopChange = $window.FindName("GPO_NoDesktopChange")
+$script:GPO_NoRightClickDesktop = $window.FindName("GPO_NoRightClickDesktop")
 
 # UAC controls
-$UAC_AllowElevate    = $window.FindName("UAC_AllowElevate")
-$UAC_InstallerDetect = $window.FindName("UAC_InstallerDetect")
-$UAC_NoSecureDesktop = $window.FindName("UAC_NoSecureDesktop")
-$BtnApplyUAC         = $window.FindName("BtnApplyUAC")
-$BtnSaveUACScript    = $window.FindName("BtnSaveUACScript")
-$UACStatusLabel      = $window.FindName("UACStatusLabel")
+$script:UAC_AllowElevate = $window.FindName("UAC_AllowElevate")
+$script:UAC_InstallerDetect = $window.FindName("UAC_InstallerDetect")
+$script:UAC_NoSecureDesktop = $window.FindName("UAC_NoSecureDesktop")
+$script:BtnApplyUAC = $window.FindName("BtnApplyUAC")
+$script:BtnSaveUACScript = $window.FindName("BtnSaveUACScript")
+$script:UACStatusLabel = $window.FindName("UACStatusLabel")
 
 # Programs / AppLocker controls
-$AppListGrid        = $window.FindName("AppListGrid")
-$AppStatusLabel     = $window.FindName("AppStatusLabel")
-$AppModeBlacklist   = $window.FindName("AppModeBlacklist")
-$AppModeWhitelist   = $window.FindName("AppModeWhitelist")
-$BtnLoadInstalledApps = $window.FindName("BtnLoadInstalledApps")
-$BtnShareSelected   = $window.FindName("BtnShareSelected")
-$BtnApplyAppRules   = $window.FindName("BtnApplyAppRules")
-$BtnSaveAppScript   = $window.FindName("BtnSaveAppScript")
-$BtnClearAppRules   = $window.FindName("BtnClearAppRules")
+$script:AppListGrid = $window.FindName("AppListGrid")
+$script:AppStatusLabel = $window.FindName("AppStatusLabel")
+# AppModeBlacklist initialized in Init-AppsControls
+$script:AppModeWhitelist = $window.FindName("AppModeWhitelist")
+$script:BtnLoadInstalledApps = $window.FindName("BtnLoadInstalledApps")
+$script:BtnShareSelected = $window.FindName("BtnShareSelected")
+$script:BtnApplyAppRules = $window.FindName("BtnApplyAppRules")
+$script:BtnSaveAppScript = $window.FindName("BtnSaveAppScript")
+$script:BtnClearAppRules = $window.FindName("BtnClearAppRules")
 
 # Formularz Dodaj
-$AddUsername       = $window.FindName("AddUsername")
-$AddFullname       = $window.FindName("AddFullname")
-$AddDescription    = $window.FindName("AddDescription")
-$AddPassword       = $window.FindName("AddPassword")
-$AddPwdStrength    = $window.FindName("AddPwdStrength")
-$AddGroup          = $window.FindName("AddGroup")
-$AddPwdExpired     = $window.FindName("AddPwdExpired")
-$AddCannotChangePwd= $window.FindName("AddCannotChangePwd")
-$AddAccountEnabled = $window.FindName("AddAccountEnabled")
-$BtnAddAccount     = $window.FindName("BtnAddAccount")
-$BtnGenPwd         = $window.FindName("BtnGenPwd")
+$script:AddUsername = $window.FindName("AddUsername")
+$script:AddFullname = $window.FindName("AddFullname")
+$script:AddDescription = $window.FindName("AddDescription")
+$script:AddPassword = $window.FindName("AddPassword")
+$script:AddPwdStrength = $window.FindName("AddPwdStrength")
+$script:AddGroup = $window.FindName("AddGroup")
+$script:AddPwdExpired = $window.FindName("AddPwdExpired")
+$script:AddCannotChangePwd = $window.FindName("AddCannotChangePwd")
+$script:AddAccountEnabled = $window.FindName("AddAccountEnabled")
+$script:BtnAddAccount = $window.FindName("BtnAddAccount")
+$script:BtnGenPwd = $window.FindName("BtnGenPwd")
 
 # Generator masowy
-$GenPrefix        = $window.FindName("GenPrefix")
-$GenStart         = $window.FindName("GenStart")
-$GenCount         = $window.FindName("GenCount")
-$GenDigits        = $window.FindName("GenDigits")
-$GenFullnamePrefix= $window.FindName("GenFullnamePrefix")
-$GenGroup         = $window.FindName("GenGroup")
-$GenPwdProfile       = $window.FindName("GenPwdProfile")
-$GenPwdUpper         = $window.FindName("GenPwdUpper")
-$GenPwdLower         = $window.FindName("GenPwdLower")
-$GenPwdNumbers       = $window.FindName("GenPwdNumbers")
-$GenPwdSymbols       = $window.FindName("GenPwdSymbols")
-$GenPwdLen           = $window.FindName("GenPwdLen")
-$GenUseSamePassword  = $window.FindName("GenUseSamePassword")
-$GenSamePassword     = $window.FindName("GenSamePassword")
-$BtnGenSamePwd       = $window.FindName("BtnGenSamePwd")
-$GenPwdExpired    = $window.FindName("GenPwdExpired")
-$GenCannotChange  = $window.FindName("GenCannotChange")
-$GenEnabled       = $window.FindName("GenEnabled")
-$BtnGenerate      = $window.FindName("BtnGenerate")
-$GenPreview       = $window.FindName("GenPreview")
+$script:GenPrefix = $window.FindName("GenPrefix")
+$script:GenStart = $window.FindName("GenStart")
+$script:GenCount = $window.FindName("GenCount")
+$script:GenDigits = $window.FindName("GenDigits")
+$script:GenFullnamePrefix = $window.FindName("GenFullnamePrefix")
+$script:GenGroup = $window.FindName("GenGroup")
+$script:GenPwdProfile = $window.FindName("GenPwdProfile")
+$script:GenPwdUpper = $window.FindName("GenPwdUpper")
+$script:GenPwdLower = $window.FindName("GenPwdLower")
+$script:GenPwdNumbers = $window.FindName("GenPwdNumbers")
+$script:GenPwdSymbols = $window.FindName("GenPwdSymbols")
+$script:GenPwdLen = $window.FindName("GenPwdLen")
+$script:GenUseSamePassword = $window.FindName("GenUseSamePassword")
+$script:GenSamePassword = $window.FindName("GenSamePassword")
+$script:BtnGenSamePwd = $window.FindName("BtnGenSamePwd")
+$script:GenPwdExpired = $window.FindName("GenPwdExpired")
+$script:GenCannotChange = $window.FindName("GenCannotChange")
+$script:GenEnabled = $window.FindName("GenEnabled")
+$script:BtnGenerate = $window.FindName("BtnGenerate")
+$script:GenPreview = $window.FindName("GenPreview")
 
 # Zmiana hasel
-$ChgPassword         = $window.FindName("ChgPassword")
-$ChgPwdStrength      = $window.FindName("ChgPwdStrength")
-$ChgPwdExpired       = $window.FindName("ChgPwdExpired")
-$ChgCannotChange     = $window.FindName("ChgCannotChange")
-$ChgEnabled          = $window.FindName("ChgEnabled")
-$BtnChgGenPwd        = $window.FindName("BtnChgGenPwd")
-$ChgUserGrid         = $window.FindName("ChgUserGrid")
-$BtnRefreshUsersChg  = $window.FindName("BtnRefreshUsersChg")
-$BtnAddChangeSelected= $window.FindName("BtnAddChangeSelected")
-$ChgGridStatus       = $window.FindName("ChgGridStatus")
-$ChgUsername         = $window.FindName("ChgUsername")
-$ChgSinglePwd        = $window.FindName("ChgSinglePwd")
-$BtnAddChange        = $window.FindName("BtnAddChange")
+$script:ChgPassword = $window.FindName("ChgPassword")
+$script:ChgPwdStrength = $window.FindName("ChgPwdStrength")
+$script:ChgPwdExpired = $window.FindName("ChgPwdExpired")
+$script:ChgCannotChange = $window.FindName("ChgCannotChange")
+$script:ChgEnabled = $window.FindName("ChgEnabled")
+$script:BtnChgGenPwd = $window.FindName("BtnChgGenPwd")
+$script:ChgUserGrid = $window.FindName("ChgUserGrid")
+$script:BtnRefreshUsersChg = $window.FindName("BtnRefreshUsersChg")
+$script:BtnAddChangeSelected = $window.FindName("BtnAddChangeSelected")
+$script:ChgGridStatus = $window.FindName("ChgGridStatus")
+$script:ChgUsername = $window.FindName("ChgUsername")
+$script:ChgSinglePwd = $window.FindName("ChgSinglePwd")
+$script:BtnAddChange = $window.FindName("BtnAddChange")
 
 # Usuwanie
-$DelUserGrid         = $window.FindName("DelUserGrid")
-$DelProfileGlobal    = $window.FindName("DelProfileGlobal")
-$BtnRefreshUsers     = $window.FindName("BtnRefreshUsers")
-$BtnAddDeleteSelected= $window.FindName("BtnAddDeleteSelected")
-$DelGridStatus       = $window.FindName("DelGridStatus")
+$script:DelUserGrid = $window.FindName("DelUserGrid")
+$script:DelProfileGlobal = $window.FindName("DelProfileGlobal")
+$script:BtnRefreshUsers = $window.FindName("BtnRefreshUsers")
+$script:BtnAddDeleteSelected = $window.FindName("BtnAddDeleteSelected")
+$script:DelGridStatus = $window.FindName("DelGridStatus")
 
 # Import CSV
-$BtnBrowseCSV   = $window.FindName("BtnBrowseCSV")
-$CsvFilePath    = $window.FindName("CsvFilePath")
-$CsvPasteText   = $window.FindName("CsvPasteText")
-$BtnImportCSV   = $window.FindName("BtnImportCSV")
+$script:BtnBrowseCSV = $window.FindName("BtnBrowseCSV")
+$script:CsvFilePath = $window.FindName("CsvFilePath")
+$script:CsvPasteText = $window.FindName("CsvPasteText")
+$script:BtnImportCSV = $window.FindName("BtnImportCSV")
 
 # Inne
-$BtnClearAll       = $window.FindName("BtnClearAll")
-$BtnRemoveSelected = $window.FindName("BtnRemoveSelected")
-$BtnExecute        = $window.FindName("BtnExecute")
-$BtnSaveScript     = $window.FindName("BtnSaveScript")
+$script:BtnClearAll = $window.FindName("BtnClearAll")
+$script:BtnRemoveSelected = $window.FindName("BtnRemoveSelected")
+$script:BtnExecute = $window.FindName("BtnExecute")
+$script:BtnSaveScript = $window.FindName("BtnSaveScript")
 
 # ==============================================================================
 # POMOCNICZE FUNKCJE UI
 # ==============================================================================
 
 function Set-Status([string]$msg, [string]$color = "#6B7280") {
-    $StatusLabel.Text = $msg
-    $StatusLabel.Foreground = $color
+    $script:StatusLabel.Text = $msg
+    $script:StatusLabel.Foreground = $color
 }
 
 function Update-Counter {
     $n = $script:Accounts.Count
-    $CounterLabel.Text = "Kont: $n"
-    $GridCountLabel.Text = "Lacznie operacji: $n"
+    $script:CounterLabel.Text = "Kont: $n"
+    $script:GridCountLabel.Text = "Lacznie operacji: $n"
 }
 
 function Refresh-Grid {
@@ -1848,44 +2050,45 @@ function Refresh-Grid {
             OptionsDisplay  = ($opts -join ', ')
         }) | Out-Null
     }
-    $AccountGrid.ItemsSource = $items
+    $script:AccountGrid.ItemsSource = $items
     Update-Counter
 }
 
 function Switch-Tab([string]$active) {
-    $PanelDodaj.Visibility  = 'Collapsed'
-    $PanelHasla.Visibility  = 'Collapsed'
-    $PanelUsun.Visibility   = 'Collapsed'
-    $PanelImport.Visibility = 'Collapsed'
-    $PanelGPO.Visibility     = 'Collapsed'
-    $PanelDiag.Visibility    = 'Collapsed'
-    $PanelConfig.Visibility  = 'Collapsed'
-    $PanelSzybkie.Visibility = 'Collapsed'
-    $PanelLog.Visibility     = 'Collapsed'
-    $PanelLista.Visibility   = 'Collapsed'
+    $script:PanelDodaj.Visibility  = 'Collapsed'
+    $script:PanelHasla.Visibility  = 'Collapsed'
+    $script:PanelUsun.Visibility   = 'Collapsed'
+    $script:PanelImport.Visibility = 'Collapsed'
+    $script:PanelGPO.Visibility     = 'Collapsed'
+    $script:PanelDiag.Visibility    = 'Collapsed'
+    $script:PanelConfig.Visibility  = 'Collapsed'
+    $script:PanelSzybkie.Visibility = 'Collapsed'
+    $script:PanelLog.Visibility     = 'Collapsed'
+    $script:PanelApps.Visibility    = 'Collapsed'
+    $script:PanelLista.Visibility   = 'Collapsed'
 
     $activeColor   = [System.Windows.Media.BrushConverter]::new().ConvertFrom("#E0E0F0")
     $inactiveColor = [System.Windows.Media.BrushConverter]::new().ConvertFrom("#6B7280")
     $activeBorder  = [System.Windows.Media.BrushConverter]::new().ConvertFrom("#7C3AED")
     $inactiveBorder= [System.Windows.Media.BrushConverter]::new().ConvertFrom("Transparent")
 
-    foreach ($btn in @($TabDodaj, $TabHasla, $TabUsun, $TabImport, $TabGPO, $TabLista)) {
+    foreach ($btn in @($script:TabDodaj, $script:TabHasla, $script:TabUsun, $script:TabImport, $script:TabGPO, $script:TabDiag, $script:TabConfig, $script:TabSzybkie, $script:TabLog, $script:TabApps, $script:TabLista)) {
         $btn.Foreground   = $inactiveColor
         $btn.BorderBrush  = $inactiveBorder
     }
 
     switch ($active) {
-        'dodaj'  { $PanelDodaj.Visibility  = 'Visible'; $TabDodaj.Foreground  = $activeColor; $TabDodaj.BorderBrush  = $activeBorder }
-        'hasla'  { $PanelHasla.Visibility  = 'Visible'; $TabHasla.Foreground  = $activeColor; $TabHasla.BorderBrush  = $activeBorder }
-        'usun'   { $PanelUsun.Visibility   = 'Visible'; $TabUsun.Foreground   = $activeColor; $TabUsun.BorderBrush   = $activeBorder }
-        'import' { $PanelImport.Visibility = 'Visible'; $TabImport.Foreground = $activeColor; $TabImport.BorderBrush = $activeBorder }
-        'gpo'    { $PanelGPO.Visibility    = 'Visible'; $TabGPO.Foreground    = $activeColor; $TabGPO.BorderBrush    = $activeBorder }
-        'diag'    { $PanelDiag.Visibility    = 'Visible'; $TabDiag.Foreground    = $activeColor; $TabDiag.BorderBrush    = $activeBorder; Load-DiagInfo }
-        'config'  { $PanelConfig.Visibility  = 'Visible'; $TabConfig.Foreground  = $activeColor; $TabConfig.BorderBrush  = $activeBorder; Load-ConfigState }
-        'szybkie' { $PanelSzybkie.Visibility = 'Visible'; $TabSzybkie.Foreground = $activeColor; $TabSzybkie.BorderBrush = $activeBorder }
-        'log'     { $PanelLog.Visibility     = 'Visible'; $TabLog.Foreground     = $activeColor; $TabLog.BorderBrush     = $activeBorder }
-        'apps'    { $PanelApps.Visibility    = 'Visible'; $TabApps.Foreground    = $activeColor; $TabApps.BorderBrush    = $activeBorder }
-        'lista'   { $PanelLista.Visibility   = 'Visible'; $TabLista.Foreground   = $activeColor; $TabLista.BorderBrush   = $activeBorder; Refresh-Grid }
+        'dodaj'  { $script:PanelDodaj.Visibility  = 'Visible'; $script:TabDodaj.Foreground  = $activeColor; $script:TabDodaj.BorderBrush  = $activeBorder }
+        'hasla'  { $script:PanelHasla.Visibility  = 'Visible'; $script:TabHasla.Foreground  = $activeColor; $script:TabHasla.BorderBrush  = $activeBorder }
+        'usun'   { $script:PanelUsun.Visibility   = 'Visible'; $script:TabUsun.Foreground   = $activeColor; $script:TabUsun.BorderBrush   = $activeBorder }
+        'import' { $script:PanelImport.Visibility = 'Visible'; $script:TabImport.Foreground = $activeColor; $script:TabImport.BorderBrush = $activeBorder }
+        'gpo'    { $script:PanelGPO.Visibility    = 'Visible'; $script:TabGPO.Foreground    = $activeColor; $script:TabGPO.BorderBrush    = $activeBorder }
+        'diag'    { $script:PanelDiag.Visibility    = 'Visible'; $script:TabDiag.Foreground    = $activeColor; $script:TabDiag.BorderBrush    = $activeBorder; Load-DiagInfo }
+        'config'  { $script:PanelConfig.Visibility  = 'Visible'; $script:TabConfig.Foreground  = $activeColor; $script:TabConfig.BorderBrush  = $activeBorder; Load-ConfigState }
+        'szybkie' { $script:PanelSzybkie.Visibility = 'Visible'; $script:TabSzybkie.Foreground = $activeColor; $script:TabSzybkie.BorderBrush = $activeBorder }
+        'log'     { $script:PanelLog.Visibility     = 'Visible'; $script:TabLog.Foreground     = $activeColor; $script:TabLog.BorderBrush     = $activeBorder }
+        'apps'    { $script:PanelApps.Visibility    = 'Visible'; $script:TabApps.Foreground    = $activeColor; $script:TabApps.BorderBrush    = $activeBorder; Init-AppsControls }
+        'lista'   { $script:PanelLista.Visibility   = 'Visible'; $script:TabLista.Foreground   = $activeColor; $script:TabLista.BorderBrush   = $activeBorder; Refresh-Grid }
     }
 }
 
@@ -2129,21 +2332,21 @@ $BtnGenerate.Add_Click({
 })
 
 # --- SILA HASLA (pole wspolne) ---
-$ChgPassword.Add_TextChanged({
-    $res = Get-PwdStrengthText $ChgPassword.Text
-    $ChgPwdStrength.Text = $res[0]
-    $ChgPwdStrength.Foreground = $res[1]
+$script:ChgPassword.Add_TextChanged({
+    $res = Get-PwdStrengthText $script:ChgPassword.Text
+    $script:ChgPwdStrength.Text = $res[0]
+    $script:ChgPwdStrength.Foreground = $res[1]
 })
 
 # --- GENERUJ HASLO (zmiana hasel) ---
-$BtnChgGenPwd.Add_Click({
-    $ChgPassword.Text = New-RandomPassword -Length 10 -Upper $true -Lower $true -Numbers $true -Symbols $false
+$script:BtnChgGenPwd.Add_Click({
+    $script:ChgPassword.Text = New-RandomPassword -Length 10 -Upper $true -Lower $true -Numbers $true -Symbols $false
 })
 
 # --- ZALADUJ KONTA DO PANELU ZMIANY HASEL ---
 function Load-SystemUsersForChange {
-    $ChgGridStatus.Text = "Ladowanie kont z systemu..."
-    $ChgGridStatus.Foreground = "#D97706"
+    $script:ChgGridStatus.Text = "Ladowanie kont z systemu..."
+    $script:ChgGridStatus.Foreground = "#D97706"
 
     $items = [System.Collections.ObjectModel.ObservableCollection[PSCustomObject]]::new()
     try {
@@ -2231,14 +2434,14 @@ $BtnAddChange.Add_Click({
         Action               = 'change_password'
         Group                = ''
         PasswordExpired      = [bool]$ChgPwdExpired.IsChecked
-        CannotChangePassword = [bool]$ChgCannotChange.IsChecked
-        AccountEnabled       = [bool]$ChgEnabled.IsChecked
+        CannotChangePassword = [bool]$script:ChgCannotChange.IsChecked
+        AccountEnabled       = [bool]$script:ChgEnabled.IsChecked
         DeleteProfile        = $false
     }) | Out-Null
     Set-Status "Dodano zmiane hasla dla: $uname" "#059669"
     Update-Counter
-    $ChgUsername.Text = ''
-    $ChgSinglePwd.Text = ''
+    $script:ChgUsername.Text = ''
+    $script:ChgSinglePwd.Text = ''
 })
 
 # --- ODCZYT KONT Z SYSTEMU ---
@@ -2277,8 +2480,8 @@ function Get-ProtectedReason([string]$username, $userObj) {
 }
 
 function Load-SystemUsers {
-    $DelGridStatus.Text = "Ladowanie kont z systemu..."
-    $DelGridStatus.Foreground = "#D97706"
+    $script:DelGridStatus.Text = "Ladowanie kont z systemu..."
+    $script:DelGridStatus.Foreground = "#D97706"
 
     $items = [System.Collections.ObjectModel.ObservableCollection[PSCustomObject]]::new()
 
@@ -2519,27 +2722,27 @@ $script:GPOPolicies = @{
 
 function Get-GPOCheckboxMap {
     return @{
-        BlockStore           = $GPO_BlockStore
-        BlockInstall         = $GPO_BlockInstall
-        BlockWinUpdate       = $GPO_BlockWinUpdate
-        BlockControlPanel    = $GPO_BlockControlPanel
-        BlockTaskManager     = $GPO_BlockTaskManager
-        BlockCMD             = $GPO_BlockCMD
-        BlockRegedit         = $GPO_BlockRegedit
-        EdgeSmartScreen      = $GPO_EdgeSmartScreen
-        EdgeLockSearch       = $GPO_EdgeLockSearch
-        EdgeNoExtensions     = $GPO_EdgeNoExtensions
-        EdgeSafeSearch       = $GPO_EdgeSafeSearch
-        BlockUSB             = $GPO_BlockUSB
-        HideNetDrives        = $GPO_HideNetDrives
-        NoDesktopChange      = $GPO_NoDesktopChange
-        NoRightClickDesktop  = $GPO_NoRightClickDesktop
+        BlockStore           = $script:GPO_BlockStore
+        BlockInstall         = $script:GPO_BlockInstall
+        BlockWinUpdate       = $script:GPO_BlockWinUpdate
+        BlockControlPanel    = $script:GPO_BlockControlPanel
+        BlockTaskManager     = $script:GPO_BlockTaskManager
+        BlockCMD             = $script:GPO_BlockCMD
+        BlockRegedit         = $script:GPO_BlockRegedit
+        EdgeSmartScreen      = $script:GPO_EdgeSmartScreen
+        EdgeLockSearch       = $script:GPO_EdgeLockSearch
+        EdgeNoExtensions     = $script:GPO_EdgeNoExtensions
+        EdgeSafeSearch       = $script:GPO_EdgeSafeSearch
+        BlockUSB             = $script:GPO_BlockUSB
+        HideNetDrives        = $script:GPO_HideNetDrives
+        NoDesktopChange      = $script:GPO_NoDesktopChange
+        NoRightClickDesktop  = $script:GPO_NoRightClickDesktop
     }
 }
 
 function Load-GPOUserList {
-    $GPOStatusLabel.Text = "Ladowanie kont..."
-    $GPOStatusLabel.Foreground = "#D97706"
+    $script:GPOStatusLabel.Text = "Ladowanie kont..."
+    $script:GPOStatusLabel.Foreground = "#D97706"
     $items = [System.Collections.ObjectModel.ObservableCollection[PSCustomObject]]::new()
     try {
         $users = Get-LocalUser -ErrorAction Stop |
@@ -2550,19 +2753,19 @@ function Load-GPOUserList {
             if ($u.Name -eq $env:USERNAME) { $st += " (aktualnie zalogowany)" }
             $items.Add([PSCustomObject]@{ Username=$u.Name; StatusInfo=$st }) | Out-Null
         }
-        $GPOUserList.ItemsSource = $items
-        $GPOStatusLabel.Text = "Zaladowano $($items.Count) kont. Kliknij konto aby zaladowac zasady."
-        $GPOStatusLabel.Foreground = "#6B7280"
+        $script:GPOUserList.ItemsSource = $items
+        $script:GPOStatusLabel.Text = "Zaladowano $($items.Count) kont. Kliknij konto aby zaladowac zasady."
+        $script:GPOStatusLabel.Foreground = "#6B7280"
     } catch {
-        $GPOStatusLabel.Text = "Blad odczytu kont: $_"
-        $GPOStatusLabel.Foreground = "#DC2626"
+        $script:GPOStatusLabel.Text = "Blad odczytu kont: $_"
+        $script:GPOStatusLabel.Foreground = "#DC2626"
     }
 }
 
 function Load-GPOForUser([string]$Username) {
-    $GPOCurrentUser.Text = "Zasady dla konta: $Username"
-    $GPOStatusLabel.Text = "Odczytywanie stanu rejestru dla $Username..."
-    $GPOStatusLabel.Foreground = "#D97706"
+    $script:GPOCurrentUser.Text = "Zasady dla konta: $Username"
+    $script:GPOStatusLabel.Text = "Odczytywanie stanu rejestru dla $Username..."
+    $script:GPOStatusLabel.Foreground = "#D97706"
     $sid = $null
     try { $sid = (New-Object System.Security.Principal.NTAccount($Username)).Translate([System.Security.Principal.SecurityIdentifier]).Value } catch {}
     $map = Get-GPOCheckboxMap
@@ -2576,8 +2779,8 @@ function Load-GPOForUser([string]$Username) {
             $cb.IsChecked = ($val -ne $null -and "$val" -eq "$($p.On)")
         } catch { $cb.IsChecked = $false }
     }
-    $GPOStatusLabel.Text = "Zaladowano zasady dla: $Username  |  Zmien checkboxy i kliknij [ZASTOSUJ]."
-    $GPOStatusLabel.Foreground = "#059669"
+    $script:GPOStatusLabel.Text = "Zaladowano zasady dla: $Username  |  Zmien checkboxy i kliknij [ZASTOSUJ]."
+    $script:GPOStatusLabel.Foreground = "#059669"
 }
 
 function New-GPOScript([string]$Username, [hashtable]$Settings) {
@@ -2668,8 +2871,8 @@ $BtnGPOSaveScript.Add_Click({
     $dlg.FileName = "GPO_$($sel.Username)_$(Get-Date -Format 'yyyyMMdd').ps1"
     if ($dlg.ShowDialog()) {
         [System.IO.File]::WriteAllText($dlg.FileName, (New-GPOScript -Username $sel.Username -Settings $settings), [System.Text.Encoding]::UTF8)
-        $GPOStatusLabel.Text = "Zapisano: $($dlg.FileName)"
-        $GPOStatusLabel.Foreground = "#059669"
+        $script:GPOStatusLabel.Text = "Zapisano: $($dlg.FileName)"
+        $script:GPOStatusLabel.Foreground = "#059669"
     }
 })
 
@@ -2946,10 +3149,10 @@ $BtnClearAppRules.Add_Click({
     [System.IO.File]::WriteAllText($tmp, $script, [System.Text.Encoding]::UTF8)
     try {
         Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$tmp`"" -Wait
-        $AppStatusLabel.Text = "Reguly usuniete. Wymagany restart."
-        $AppStatusLabel.Foreground = "#059669"
+        $script:AppStatusLabel.Text = "Reguly usuniete. Wymagany restart."
+        $script:AppStatusLabel.Foreground = "#059669"
     } catch {
-        $AppStatusLabel.Text = "Blad: $_"
+        $script:AppStatusLabel.Text = "Blad: $_"
     } finally { Remove-Item $tmp -Force -ErrorAction SilentlyContinue }
 })
 
@@ -3076,8 +3279,8 @@ $BtnApplyUAC.Add_Click({
 
 $BtnSaveUACScript.Add_Click({
     $allow  = [bool]$UAC_AllowElevate.IsChecked
-    $detect = [bool]$UAC_InstallerDetect.IsChecked
-    $nosec  = [bool]$UAC_NoSecureDesktop.IsChecked
+    $detect = [bool]$script:UAC_InstallerDetect.IsChecked
+    $nosec  = [bool]$script:UAC_NoSecureDesktop.IsChecked
     $dlg = [Microsoft.Win32.SaveFileDialog]::new()
     $dlg.Filter   = "Skrypt PowerShell (*.ps1)|*.ps1"
     $dlg.FileName = "UAC_$(Get-Date -Format 'yyyyMMdd').ps1"
@@ -3108,11 +3311,11 @@ function Add-Log([string]$msg, [string]$level = "INFO") {
 
 $BtnLogClear.Add_Click({
     $script:LogEntries.Clear()
-    $LogTextBox.Clear()
-    $LogCountLabel.Text = "Wpisow: 0"
+    $script:LogTextBox.Clear()
+    $script:LogCountLabel.Text = "Wpisow: 0"
 })
 
-$BtnLogExport.Add_Click({
+$script:BtnLogExport.Add_Click({
     $dlg = [Microsoft.Win32.SaveFileDialog]::new()
     $dlg.Filter   = "Plik tekstowy (*.txt)|*.txt"
     $dlg.FileName = "MKU-W11-Historia_$(Get-Date -Format 'yyyyMMdd_HHmm').txt"
@@ -3124,14 +3327,14 @@ $BtnLogExport.Add_Click({
 
 $TabLog.Add_Click({ Switch-Tab 'log' })
 $TabDiag.Add_Click({ Switch-Tab 'diag' })
-$TabConfig.Add_Click({ Switch-Tab 'config' })
-$TabSzybkie.Add_Click({ Switch-Tab 'szybkie' })
+$script:TabConfig.Add_Click({ Switch-Tab 'config' })
+$script:TabSzybkie.Add_Click({ Switch-Tab 'szybkie' })
 
 # ==============================================================================
 # DIAGNOSTYKA
 # ==============================================================================
 function Load-DiagInfo {
-    $DiagInfoText.Text = "Ladowanie..."
+    $script:DiagInfoText.Text = "Ladowanie..."
     try {
         $os   = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop
         $cs   = Get-CimInstance Win32_ComputerSystem  -ErrorAction Stop
@@ -3174,10 +3377,10 @@ function Load-DiagInfo {
         [void]$sb.AppendLine("Nr seryjny:  $($bios.SerialNumber)")
         [void]$sb.AppendLine("BIOS:        $($bios.SMBIOSBIOSVersion)")
 
-        $DiagInfoText.Text = $sb.ToString()
+        $script:DiagInfoText.Text = $sb.ToString()
         Add-Log "Diagnostyka odswiezona dla: $($cs.Name)"
     } catch {
-        $DiagInfoText.Text = "Blad odczytu: $_"
+        $script:DiagInfoText.Text = "Blad odczytu: $_"
     }
 
     # Konta
@@ -3212,16 +3415,16 @@ function Load-DiagInfo {
             [void]$sb2.AppendLine("[N/A] $($svc.Desc) (brak)")
         }
     }
-    $DiagServicesText.Text = $sb2.ToString()
+    $script:DiagServicesText.Text = $sb2.ToString()
 }
 
-$BtnDiagRefresh.Add_Click({ Load-DiagInfo })
-$BtnDiagExport.Add_Click({
+$script:BtnDiagRefresh.Add_Click({ Load-DiagInfo })
+$script:BtnDiagExport.Add_Click({
     $dlg = [Microsoft.Win32.SaveFileDialog]::new()
     $dlg.Filter   = "Plik tekstowy (*.txt)|*.txt"
     $dlg.FileName = "Diagnostyka_$($env:COMPUTERNAME)_$(Get-Date -Format 'yyyyMMdd').txt"
     if ($dlg.ShowDialog()) {
-        $content = $DiagInfoText.Text + "`n`n=== USLUGI ===`n" + $DiagServicesText.Text
+        $content = $script:DiagInfoText.Text + "`n`n=== USLUGI ===`n" + $script:DiagServicesText.Text
         [System.IO.File]::WriteAllText($dlg.FileName, $content, [System.Text.Encoding]::UTF8)
         Set-Status "Raport zapisany: $($dlg.FileName)" "#059669"
     }
@@ -3389,8 +3592,8 @@ $BtnExportAccounts.Add_Click({
     } else {
         $rows | Export-Csv -Path $dlg.FileName -NoTypeInformation -Encoding UTF8
     }
-    $ExportStatusLabel.Text = "Eksportowano $($rows.Count) kont: $($dlg.FileName)"
-    $ExportStatusLabel.Foreground = "#059669"
+    $script:ExportStatusLabel.Text = "Eksportowano $($rows.Count) kont: $($dlg.FileName)"
+    $script:ExportStatusLabel.Foreground = "#059669"
     Add-Log "Eksportowano $($rows.Count) kont do: $($dlg.FileName)"
 })
 
@@ -3590,6 +3793,7 @@ $script:KnownApps = @{
     'Microsoft.XboxIdentityProvider'          = @{ Name='Xbox Identity Provider'; Cat='Gry';         Bloat=$true  }
     'Microsoft.XboxSpeechToTextOverlay'       = @{ Name='Xbox Speech Overlay';    Cat='Gry';         Bloat=$true  }
     'Microsoft.Xbox.TCUI'                     = @{ Name='Xbox TCUI';              Cat='Gry';         Bloat=$true  }
+    'Microsoft.XboxGameCallableUI'            = @{ Name='Xbox Callable UI (CHRONIONA)'; Cat='System'; Bloat=$false }
     'Microsoft.MicrosoftSolitaireCollection'  = @{ Name='Solitaire Collection';   Cat='Gry';         Bloat=$true  }
     'king.com.CandyCrushSaga'                 = @{ Name='Candy Crush Saga';       Cat='Gry';         Bloat=$true  }
     'king.com.CandyCrushFriends'              = @{ Name='Candy Crush Friends';    Cat='Gry';         Bloat=$true  }
@@ -3689,22 +3893,22 @@ $script:AppPresets = @{
 }
 
 function Get-AppScope {
-    if ([bool]$AppsScope1.IsChecked) { return 'current' }
-    if ([bool]$AppsScope2.IsChecked) { return 'all' }
+    if ([bool]$script:AppsScope1.IsChecked) { return 'current' }
+    if ([bool]$script:AppsScope2.IsChecked) { return 'all' }
     return 'provisioned'
 }
 
 function Update-AppsCount {
-    $items = $AppsGrid.ItemsSource
+    $items = $script:AppsGrid.ItemsSource
     if (-not $items) { return }
     $total    = @($items).Count
     $selected = @($items | Where-Object { $_.Selected }).Count
-    $AppsCountLabel.Text = "Aplikacji: $total | Zaznaczonych do usuniecia: $selected"
+    $script:AppsCountLabel.Text = "Aplikacji: $total | Zaznaczonych do usuniecia: $selected"
 }
 
 function Load-InstalledApps {
-    $AppsStatusLabel.Text = "Ladowanie listy aplikacji AppX..."
-    $AppsStatusLabel.Foreground = "#D97706"
+    $script:AppsStatusLabel.Text = "Ladowanie listy aplikacji AppX..."
+    $script:AppsStatusLabel.Foreground = "#D97706"
     try {
         $scope = Get-AppScope
         $pkgs  = if ($scope -eq 'current') {
@@ -3724,7 +3928,10 @@ function Load-InstalledApps {
             $dispName = if ($known) { $known.Name } else { $baseName }
             $cat      = if ($known) { $known.Cat  } else { 'Inne' }
             $isBloat  = if ($known) { $known.Bloat } else { $false }
-            $isSystem = ($cat -eq 'System')
+            # Aplikacje systemowe chronione (nie mozna usunac)
+            $hardProtected = @('Microsoft.XboxGameCallableUI','Microsoft.Windows.ShellExperienceHost',
+                'Microsoft.Windows.StartMenuExperienceHost','Microsoft.AAD.BrokerPlugin')
+            $isSystem = ($cat -eq 'System') -or ($baseName -in $hardProtected)
             $scopeLabel = if ($scope -eq 'provisioned') { 'Provisioned' } else { 'Zainstalowana' }
 
             $col.Add([PSCustomObject]@{
@@ -3738,19 +3945,19 @@ function Load-InstalledApps {
                 IsSystem    = $isSystem
             }) | Out-Null
         }
-        $AppsGrid.ItemsSource = $col
-        $AppsStatusLabel.Text = "Zaladowano $($col.Count) aplikacji. Zaznacz i kliknij [Usun zaznaczone]."
-        $AppsStatusLabel.Foreground = "#059669"
+        $script:AppsGrid.ItemsSource = $col
+        $script:AppsStatusLabel.Text = "Zaladowano $($col.Count) aplikacji. Zaznacz i kliknij [Usun zaznaczone]."
+        $script:AppsStatusLabel.Foreground = "#059669"
         Update-AppsCount
     } catch {
-        $AppsStatusLabel.Text = "Blad: $_"
-        $AppsStatusLabel.Foreground = "#DC2626"
+        $script:AppsStatusLabel.Text = "Blad: $_"
+        $script:AppsStatusLabel.Foreground = "#DC2626"
     }
 }
 
 function Apply-Preset([string]$PresetName) {
-    $items = $AppsGrid.ItemsSource
-    if (-not $items) { $AppsStatusLabel.Text = "Najpierw zaladuj liste aplikacji!"; return }
+    $items = $script:AppsGrid.ItemsSource
+    if (-not $items) { $script:AppsStatusLabel.Text = "Najpierw zaladuj liste aplikacji!"; return }
     $preset = $script:AppPresets[$PresetName]
     $count  = 0
     foreach ($item in $items) {
@@ -3759,13 +3966,30 @@ function Apply-Preset([string]$PresetName) {
             $count++
         }
     }
-    $AppsGrid.Items.Refresh()
-    $AppsStatusLabel.Text = "Zaznaczono $count aplikacji z zestawu '$PresetName'."
-    $AppsStatusLabel.Foreground = "#7C3AED"
+    $script:AppsGrid.Items.Refresh()
+    $script:AppsStatusLabel.Text = "Zaznaczono $count aplikacji z zestawu '$PresetName'."
+    $script:AppsStatusLabel.Foreground = "#7C3AED"
     Update-AppsCount
 }
 
 function New-RemoveAppsScript([array]$Apps, [string]$Scope) {
+    # Aplikacje chronione przez system Windows - nie mozna ich usunac
+    $protectedApps = @(
+        'Microsoft.XboxGameCallableUI',
+        'Microsoft.Windows.ShellExperienceHost',
+        'Microsoft.Windows.StartMenuExperienceHost',
+        'Microsoft.AAD.BrokerPlugin',
+        'Microsoft.Windows.CloudExperienceHost',
+        'Microsoft.Windows.ContentDeliveryManager'
+    )
+    $filtered = @($Apps | Where-Object { $_.BaseName -notin $protectedApps })
+    $skipped  = $Apps.Count - $filtered.Count
+    if ($skipped -gt 0) {
+        Write-Host "  [i] Pominieto $skipped chronionych aplikacji systemowych." -ForegroundColor Yellow
+    }
+    $Apps = $filtered
+    if ($Apps.Count -eq 0) { Write-Host "[i] Brak aplikacji do usuniecia po filtrowaniu." -ForegroundColor Yellow; return }
+
     $sb = [System.Text.StringBuilder]::new()
     [void]$sb.AppendLine("# Skrypt usuwania aplikacji AppX")
     [void]$sb.AppendLine("# Zakres: $Scope | Aplikacji: $($Apps.Count)")
@@ -3802,82 +4026,14 @@ function New-RemoveAppsScript([array]$Apps, [string]$Scope) {
     [void]$sb.AppendLine('Write-Host ""')
     [void]$sb.AppendLine('Write-Host "--------------------------------------" -ForegroundColor Cyan')
     [void]$sb.AppendLine("Write-Host `"Usunieto: `$removed aplikacji`" -ForegroundColor Green")
-    [void]$sb.AppendLine("Write-Host `\"Bledy:    `$errors`\" -ForegroundColor `$(if(`$errors -gt 0){'Red'}else{'Green'})")
+    [void]$sb.AppendLine('$errColor = if($errors -gt 0){"Red"}else{"Green"}')
+    [void]$sb.AppendLine('Write-Host ("Bledy:    " + $errors) -ForegroundColor $errColor')
     [void]$sb.AppendLine('Write-Host "--------------------------------------" -ForegroundColor Cyan')
     [void]$sb.AppendLine('Read-Host "Nacisnij Enter aby zakonczyc..."')
     return $sb.ToString()
 }
 
-# --- EVENTY ---
-$BtnAppsLoad.Add_Click({ Load-InstalledApps })
-
-$AppsScope1.Add_Checked({ if ($AppsGrid.ItemsSource) { Load-InstalledApps } })
-$AppsScope2.Add_Checked({ if ($AppsGrid.ItemsSource) { Load-InstalledApps } })
-$AppsScope3.Add_Checked({ if ($AppsGrid.ItemsSource) { Load-InstalledApps } })
-
-$BtnPresetSchool.Add_Click({  Apply-Preset 'School'  })
-$BtnPresetMinimal.Add_Click({ Apply-Preset 'Minimal' })
-$BtnPresetGames.Add_Click({   Apply-Preset 'Games'   })
-$BtnPresetSocial.Add_Click({  Apply-Preset 'Social'  })
-
-$BtnPresetClear.Add_Click({
-    $items = $AppsGrid.ItemsSource
-    if (-not $items) { return }
-    foreach ($item in $items) { $item.Selected = $false }
-    $AppsGrid.Items.Refresh()
-    Update-AppsCount
-})
-
-$BtnAppsRemove.Add_Click({
-    $items = $AppsGrid.ItemsSource
-    if (-not $items) { $AppsStatusLabel.Text = "Najpierw zaladuj liste!"; return }
-    $selected = @($items | Where-Object { $_.Selected })
-    if ($selected.Count -eq 0) { $AppsStatusLabel.Text = "Zaznacz aplikacje do usuniecia!"; return }
-
-    $scope      = Get-AppScope
-    $scopeLabel = switch ($scope) {
-        'current'     { 'biezace konto' }
-        'all'         { 'wszystkie konta' }
-        'provisioned' { 'wszystkie + nowe konta (Provisioned)' }
-    }
-
-    $sysApps = @($selected | Where-Object { $_.IsSystem })
-    $warn = if ($sysApps.Count -gt 0) { "`n`nUWAGA: $($sysApps.Count) zaznaczonych to aplikacje systemowe!" } else { '' }
-
-    $msg = "Usunac $($selected.Count) aplikacji?`nZakres: $scopeLabel$warn`n`nTej operacji nie mozna cofnac!"
-    if ([System.Windows.MessageBox]::Show($msg,"Potwierdzenie","YesNo","Warning") -ne 'Yes') { return }
-
-    $script  = New-RemoveAppsScript -Apps $selected -Scope $scope
-    $tmp     = [System.IO.Path]::GetTempFileName() -replace '\.tmp$','.ps1'
-    [System.IO.File]::WriteAllText($tmp, $script, [System.Text.Encoding]::UTF8)
-    try {
-        $proc = Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$tmp`"" -Wait -PassThru
-        $ok   = ($proc.ExitCode -eq 0)
-        $AppsStatusLabel.Foreground = if ($ok) { "#059669" } else { "#D97706" }
-        $AppsStatusLabel.Text = if ($ok) { "Usunieto $($selected.Count) aplikacji." } else { "Zakonczone z kodem $($proc.ExitCode)" }
-        Add-Log "Usunieto $($selected.Count) aplikacji AppX (zakres: $scopeLabel)" $(if($ok){"INFO"}else{"WARN"})
-        Load-InstalledApps
-    } catch {
-        $AppsStatusLabel.Text = "Blad: $_"; $AppsStatusLabel.Foreground = "#DC2626"
-    } finally { Remove-Item $tmp -Force -ErrorAction SilentlyContinue }
-})
-
-$BtnAppsSaveScript.Add_Click({
-    $items = $AppsGrid.ItemsSource
-    if (-not $items) { $AppsStatusLabel.Text = "Najpierw zaladuj liste!"; return }
-    $selected = @($items | Where-Object { $_.Selected })
-    if ($selected.Count -eq 0) { $AppsStatusLabel.Text = "Zaznacz aplikacje!"; return }
-    $scope = Get-AppScope
-    $dlg   = [Microsoft.Win32.SaveFileDialog]::new()
-    $dlg.Filter   = "Skrypt PowerShell (*.ps1)|*.ps1"
-    $dlg.FileName = "UsunAplikacje_$(Get-Date -Format 'yyyyMMdd').ps1"
-    if ($dlg.ShowDialog()) {
-        [System.IO.File]::WriteAllText($dlg.FileName, (New-RemoveAppsScript -Apps $selected -Scope $scope), [System.Text.Encoding]::UTF8)
-        $AppsStatusLabel.Text = "Zapisano skrypt: $($dlg.FileName)"
-        $AppsStatusLabel.Foreground = "#059669"
-        Add-Log "Zapisano skrypt usuwania $($selected.Count) aplikacji: $($dlg.FileName)"
-    }
-})
+# Handlery Apps sa rejestrowane w Init-AppsControls przy pierwszym wejsciu na zakladke
 
 # ==============================================================================
 # WINDOWS UPDATE - POLITYKA AKTUALIZACJI
@@ -3899,47 +4055,47 @@ function Read-WUState {
         $auOpts = Get-ItemPropertyValue $auBase "AUOptions" -ErrorAction Stop
         # 2=Powiadom, 3=AutoPobierz, 4=AutoInstaluj, 5=Lokalny admin
         if ($auOpts -eq 1) {
-            $WU_ModeOff.IsChecked = $true
+            $script:WU_ModeOff.IsChecked = $true
         } else {
             # Sprawdz czy tylko security
             try {
                 $excl = Get-ItemPropertyValue $wuBase "ExcludeWUDriversInQualityUpdate" -ErrorAction Stop
                 $wuCat = Get-ItemPropertyValue "$wuBase\AU" "AllowMUUpdateService" -ErrorAction SilentlyContinue
             } catch {}
-            $WU_ModeAll.IsChecked = $true
+            $script:WU_ModeAll.IsChecked = $true
         }
     } catch {}
 
     # NoAutoRebootWithLoggedOnUsers
     try {
         $noReb = Get-ItemPropertyValue $auBase "NoAutoRebootWithLoggedOnUsers" -ErrorAction Stop
-        $WU_NoRestart.IsChecked = ($noReb -eq 1)
-    } catch { $WU_NoRestart.IsChecked = $false }
+        $script:WU_NoRestart.IsChecked = ($noReb -eq 1)
+    } catch { $script:WU_NoRestart.IsChecked = $false }
 
     # Sterowniki
     try {
         $noDrv = Get-ItemPropertyValue $wuBase "ExcludeWUDriversInQualityUpdate" -ErrorAction Stop
         $WU_NoDrivers.IsChecked = ($noDrv -eq 1)
-    } catch { $WU_NoDrivers.IsChecked = $false }
+    } catch { $script:WU_NoDrivers.IsChecked = $false }
 
     # Feature Updates - TargetReleaseVersion
     try {
         $noUpg = Get-ItemPropertyValue $wuBase "DisableWUfBConnector" -ErrorAction Stop
-        $WU_NoUpgrade.IsChecked = ($noUpg -eq 1)
-    } catch { $WU_NoUpgrade.IsChecked = $false }
+        $script:WU_NoUpgrade.IsChecked = ($noUpg -eq 1)
+    } catch { $script:WU_NoUpgrade.IsChecked = $false }
 
     # Defer Quality
     try {
         $dq = Get-ItemPropertyValue "$wuBase\AU" "DeferQualityUpdates" -ErrorAction Stop
         $dqDays = Get-ItemPropertyValue "$wuBase\AU" "DeferQualityUpdatesPeriodInDays" -ErrorAction Stop
-        if ($dqDays -ge 30) { $WU_DeferQuality.SelectedIndex = 3 }
-        elseif ($dqDays -ge 14) { $WU_DeferQuality.SelectedIndex = 2 }
-        elseif ($dqDays -ge 7)  { $WU_DeferQuality.SelectedIndex = 1 }
-        else { $WU_DeferQuality.SelectedIndex = 0 }
-    } catch { $WU_DeferQuality.SelectedIndex = 0 }
+        if ($dqDays -ge 30) { $script:WU_DeferQuality.SelectedIndex = 3 }
+        elseif ($dqDays -ge 14) { $script:WU_DeferQuality.SelectedIndex = 2 }
+        elseif ($dqDays -ge 7)  { $script:WU_DeferQuality.SelectedIndex = 1 }
+        else { $script:WU_DeferQuality.SelectedIndex = 0 }
+    } catch { $script:WU_DeferQuality.SelectedIndex = 0 }
 
-    $WUStatusLabel.Text = "Odczytano aktualny stan polityki Windows Update."
-    $WUStatusLabel.Foreground = "#059669"
+    $script:WUStatusLabel.Text = "Odczytano aktualny stan polityki Windows Update."
+    $script:WUStatusLabel.Foreground = "#059669"
 }
 
 function New-WUScript([string]$Mode, [bool]$NoRestart, [bool]$NoDrivers, [bool]$NoUpgrade, [int]$DeferQuality, [int]$DeferFeature) {
@@ -4097,6 +4253,153 @@ $BtnSaveWUScript.Add_Click({
         Add-Log "Zapisano skrypt polityki WU: $($dlg.FileName)"
     }
 })
+
+# ==============================================================================
+# WIN32 - ODINSTALOWYWANIE PROGRAMOW .EXE/.MSI
+# ==============================================================================
+
+# Znane programy bloatware Win32 (Lenovo, HP, Dell, McAfee itp.)
+$script:KnownWin32Bloat = @(
+    'McAfee','Norton','Avast','AVG',
+    'Lenovo Vantage','Lenovo Service Bridge','Lenovo Now',
+    'Lenovo Smart','Lenovo System',
+    'HP Support','HP Wolf','HP Sure','HPAudio',
+    'Dell SupportAssist','Dell Update','Dell Digital',
+    'Candy Crush','Spotify','Booking.com',
+    'Dolby','Waves Audio','Realtek Audio Console',
+    'ExpressVPN','Dropbox','OneDrive'
+)
+
+function Load-Win32Programs {
+    $script:Win32StatusLabel.Text = "Ladowanie zainstalowanych programow Win32..."
+    $script:Win32StatusLabel.Foreground = "#D97706"
+
+    $regPaths = @(
+        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+    )
+
+    $col = [System.Collections.ObjectModel.ObservableCollection[PSCustomObject]]::new()
+    $seen = @{}
+
+    foreach ($path in $regPaths) {
+        try {
+            $items = Get-ItemProperty $path -ErrorAction SilentlyContinue |
+                     Where-Object {
+                         $_.DisplayName -and
+                         $_.DisplayName.Trim() -ne '' -and
+                         -not $_.SystemComponent -and
+                         ($_.UninstallString -or $_.QuietUninstallString)
+                     }
+
+            foreach ($item in ($items | Sort-Object DisplayName)) {
+                $name = $item.DisplayName.Trim()
+                if ($seen[$name]) { continue }
+                $seen[$name] = $true
+
+                # Ustal typ deinstalacji
+                $quietStr = $item.QuietUninstallString
+                $uninstStr = $item.UninstallString
+
+                $uninstType = 'Standardowy'
+                if ($quietStr)                           { $uninstType = 'Cichy (/quiet)' }
+                elseif ($uninstStr -match 'msiexec')     { $uninstType = 'MSI (/quiet)' }
+                elseif ($uninstStr -match '\.exe')       { $uninstType = 'EXE' }
+
+                # Sprawdz czy to znany bloatware
+                $isBloat = $false
+                foreach ($b in $script:KnownWin32Bloat) {
+                    if ($name -like "*$b*") { $isBloat = $true; break }
+                }
+
+                $col.Add([PSCustomObject]@{
+                    Selected    = $false
+                    Name        = $name
+                    Publisher   = if ($item.Publisher) { $item.Publisher.Trim() } else { '' }
+                    Version     = if ($item.DisplayVersion) { $item.DisplayVersion } else { '' }
+                    UninstType  = $uninstType
+                    UninstallString = $uninstStr
+                    QuietUninstallString = $quietStr
+                    ProductCode = $item.PSChildName
+                    Status      = if ($isBloat) { 'Bloatware' } else { 'Zainstalowany' }
+                    IsBloat     = $isBloat
+                }) | Out-Null
+            }
+        } catch {}
+    }
+
+    $script:Win32Grid.ItemsSource = $col
+    $script:Win32ControlsLoaded = $true
+    $bloatCount = @($col | Where-Object { $_.IsBloat }).Count
+    $script:Win32StatusLabel.Text = "Zaladowano $($col.Count) programow ($bloatCount to znany bloatware). Zaznacz i kliknij [Odinstaluj]."
+    $script:Win32StatusLabel.Foreground = "#059669"
+}
+
+function New-Win32UninstallScript([array]$Programs) {
+    $sb = [System.Text.StringBuilder]::new()
+    [void]$sb.AppendLine("# Skrypt deinstalacji programow Win32")
+    [void]$sb.AppendLine("# Wygenerowano: $(Get-Date -Format 'yyyy-MM-dd HH:mm') | Programow: $($Programs.Count)")
+    [void]$sb.AppendLine('$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)')
+    [void]$sb.AppendLine('if (-not $isAdmin) { Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`"" -Verb RunAs; exit }')
+    [void]$sb.AppendLine('$removed = 0; $errors = 0')
+    [void]$sb.AppendLine("")
+
+    foreach ($prog in $Programs) {
+        $name = $prog.Name -replace "'","''"
+        [void]$sb.AppendLine("# $name")
+
+        if ($prog.QuietUninstallString) {
+            # Uzyjemy cichego deinstalatorq
+            $cmd = $prog.QuietUninstallString
+            [void]$sb.AppendLine("try {")
+            [void]$sb.AppendLine("    Write-Host `"[*] Odinstalowywanie: $name...`" -ForegroundColor Yellow")
+            [void]$sb.AppendLine("    Start-Process -FilePath `"cmd`" -ArgumentList `"/c $cmd`" -Wait -ErrorAction Stop")
+            [void]$sb.AppendLine("    Write-Host `"  [+] Odinstalowano: $name`" -ForegroundColor Green; `$removed++")
+            [void]$sb.AppendLine("} catch { Write-Host `"  [-] Blad: $name - `$_`" -ForegroundColor Red; `$errors++ }")
+        } elseif ($prog.UninstallString -match 'msiexec') {
+            # MSI - uzyj /x z quiet
+            $productCode = ''
+            if ($prog.UninstallString -match '\{[0-9A-F\-]+\}') {
+                $productCode = $Matches[0]
+            } elseif ($prog.ProductCode -match '^\{') {
+                $productCode = $prog.ProductCode
+            }
+            if ($productCode) {
+                [void]$sb.AppendLine("try {")
+                [void]$sb.AppendLine("    Write-Host `"[*] Odinstalowywanie (MSI): $name...`" -ForegroundColor Yellow")
+                [void]$sb.AppendLine("    `$proc = Start-Process msiexec -ArgumentList `"/x $productCode /quiet /norestart`" -Wait -PassThru -ErrorAction Stop")
+                [void]$sb.AppendLine("    if (`$proc.ExitCode -eq 0 -or `$proc.ExitCode -eq 1605) {")
+                [void]$sb.AppendLine("        Write-Host `"  [+] Odinstalowano: $name`" -ForegroundColor Green; `$removed++")
+                [void]$sb.AppendLine("    } else {")
+                [void]$sb.AppendLine("        Write-Host `"  [-] Blad MSI (kod `$(`$proc.ExitCode)): $name`" -ForegroundColor Red; `$errors++")
+                [void]$sb.AppendLine("    }")
+                [void]$sb.AppendLine("} catch { Write-Host `"  [-] Blad: $name - `$_`" -ForegroundColor Red; `$errors++ }")
+            } else {
+                [void]$sb.AppendLine("Write-Host `"  [?] Brak kodu produktu MSI dla: $name - pomijam`" -ForegroundColor Yellow")
+            }
+        } elseif ($prog.UninstallString) {
+            # EXE - probuj z /quiet /silent
+            $uninstStr = $prog.UninstallString -replace '"',''
+            [void]$sb.AppendLine("try {")
+            [void]$sb.AppendLine("    Write-Host `"[*] Odinstalowywanie (EXE): $name...`" -ForegroundColor Yellow")
+            # Probuj rozne flagi ciszy
+            [void]$sb.AppendLine("    `$args1 = '/quiet /norestart /S /silent'")
+            [void]$sb.AppendLine("    Start-Process -FilePath `"$uninstStr`" -ArgumentList `$args1 -Wait -ErrorAction Stop")
+            [void]$sb.AppendLine("    Write-Host `"  [+] Odinstalowano (probowano cicho): $name`" -ForegroundColor Green; `$removed++")
+            [void]$sb.AppendLine("} catch { Write-Host `"  [-] Blad lub brak cichej deinstalacji: $name`" -ForegroundColor Yellow; `$errors++ }")
+        }
+        [void]$sb.AppendLine("")
+    }
+
+    [void]$sb.AppendLine('Write-Host ""')
+    [void]$sb.AppendLine('Write-Host "--------------------------------------" -ForegroundColor Cyan')
+    [void]$sb.AppendLine('Write-Host "Odinstalowano: $removed programow" -ForegroundColor Green')
+    [void]$sb.AppendLine('Write-Host "Bledy/pominiete: $errors" -ForegroundColor $(if($errors -gt 0){"Yellow"}else{"Green"})')
+    [void]$sb.AppendLine('Write-Host "--------------------------------------" -ForegroundColor Cyan')
+    [void]$sb.AppendLine('Read-Host "Nacisnij Enter aby zakonczyc..."')
+    return $sb.ToString()
+}
 
 # ==============================================================================
 # START
